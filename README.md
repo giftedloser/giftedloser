@@ -20,53 +20,17 @@
 
 Orbit, Moon, and Reach are the Univrs family: three Rust apps built on one shared GPUI interface kit.
 
-### [Orbit](https://github.com/giftedloser/orbit)
-
-**A fast, local-first terminal for Windows and macOS.**
-
-GPU-rendered, on a terminal engine of its own that is fuzzed against Alacritty's. Shell tabs and splits, command blocks, saved scripts, and connection profiles. No accounts, no telemetry.
-
-`Rust` · `GPUI`
-
-### [Moon](https://github.com/giftedloser/moon)
-
-**A plain-text editor with Markdown and HTML previews.**
-
-Write in the code view, read in the rendered one, or keep both side by side and watch them scroll together. HTML renders in the system's real browser engine, and a reusable Scratchpad keeps quick notes ready.
-
-`Rust` · `GPUI`
-
-### [Reach](https://github.com/giftedloser/reach)
-
-**A Remote Desktop dock for Windows.**
-
-A slim rail on the edge of the screen that opens into a searchable library of desktops and RemoteApps, with saved credentials in Windows Credential Manager and `.rdp` import.
-
-`Rust` · `GPUI`
-
-### [Kestrel](https://github.com/giftedloser/Kestrel)
-
-**Digital signage for menu and info screens, with no cloud and no monthly fee.**
-
-Upload a menu, pick the screens, press push. A hub on one of your own PCs serves players on Windows, Raspberry Pi, Fire TV, Android TV, and any smart TV's browser, and every screen keeps playing when the network drops.
-
-`Rust` · `Tauri` · `React` · `TypeScript`
-
-### [Canopy](https://github.com/giftedloser/Canopy)
-
-**Modern Active Directory administration without MMC sprawl.**
-
-Browse and manage users, computers, groups, directory structure, and security or hygiene reports from one Windows-native app. Reads use integrated Windows authentication; writes require explicit elevation.
-
-`Tauri` · `React` · `TypeScript` · `Rust`
-
-### [GiftedLoser's Skills](https://github.com/giftedloser/skills)
-
-**Codex skills for project setup, audits, and repository polish.**
-
-Ten focused skills for challenging ideas, initializing repositories, checking real behavior, code, security, performance, UI, and releases, and improving repository presentation. Install one pack or the complete collection.
-
-`Codex` · `Python` · `PowerShell` · `Markdown`
+<a href="https://github.com/giftedloser/orbit"><img src="assets/featured/orbit.png" width="100%" alt="Orbit: a fast, local-first terminal for Windows and macOS. Rust, GPUI." /></a>
+<br /><br />
+<a href="https://github.com/giftedloser/moon"><img src="assets/featured/moon.png" width="100%" alt="Moon: a plain-text editor with Markdown and HTML previews. Rust, GPUI." /></a>
+<br /><br />
+<a href="https://github.com/giftedloser/reach"><img src="assets/featured/reach.png" width="100%" alt="Reach: a Remote Desktop dock for Windows. Rust, GPUI." /></a>
+<br /><br />
+<a href="https://github.com/giftedloser/Kestrel"><img src="assets/featured/kestrel.png" width="100%" alt="Kestrel: digital signage for menu and info screens, with no cloud and no monthly fee. Rust, Tauri, React." /></a>
+<br /><br />
+<a href="https://github.com/giftedloser/Canopy"><img src="assets/featured/canopy.png" width="100%" alt="Canopy: Active Directory administration without MMC sprawl. Tauri, React, Rust." /></a>
+<br /><br />
+<a href="https://github.com/giftedloser/skills"><img src="assets/featured/skills.png" width="100%" alt="GiftedLoser's Skills: Codex skills for project setup, audits, and repository polish." /></a>
 
 <div align="center">
   <p>
