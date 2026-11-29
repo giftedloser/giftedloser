@@ -2,7 +2,7 @@
   <img src="https://github.com/user-attachments/assets/a4a226e8-5050-429b-93c1-79bb1f5c052b" width="120" alt="Loser Labs Mascot" />
 
   <h1 align="center">Marshall / <code>giftedloser</code></h1>
-  <p><strong>Local-first Windows tools and practical Codex workflows.</strong></p>
+  <p><strong>Local-first desktop apps, IT tools, and practical Codex workflows.</strong></p>
   <p>I build focused software for IT work that should be faster, clearer, and easier to trust.</p>
 
   <p>
@@ -18,11 +18,45 @@
 
 ## Featured work
 
-### [Vellum](https://github.com/giftedloser/Vellum)
+Orbit, Moon, and Reach are the Univrs family: three Rust apps built on one shared GPUI interface kit.
 
-**A quiet desktop home for documents and persistent scratch notes.**
+### [Orbit](https://github.com/giftedloser/orbit)
 
-Read and edit local Markdown, HTML, and text files without opening a full IDE. Vellum keeps scratch notes ready without an account, cloud sync, telemetry, or a required Save dialog.
+**A fast, local-first terminal for Windows and macOS.**
+
+GPU-rendered, on a terminal engine of its own that is fuzzed against Alacritty's. Shell tabs and splits, command blocks, saved scripts, and connection profiles. No accounts, no telemetry.
+
+`Rust` · `GPUI`
+
+### [Moon](https://github.com/giftedloser/moon)
+
+**A plain-text editor with Markdown and HTML previews.**
+
+Write in the code view, read in the rendered one, or keep both side by side and watch them scroll together. HTML renders in the system's real browser engine, and a reusable Scratchpad keeps quick notes ready.
+
+`Rust` · `GPUI`
+
+### [Reach](https://github.com/giftedloser/reach)
+
+**A Remote Desktop dock for Windows.**
+
+A slim rail on the edge of the screen that opens into a searchable library of desktops and RemoteApps, with saved credentials in Windows Credential Manager and `.rdp` import.
+
+`Rust` · `GPUI`
+
+### [Kestrel](https://github.com/giftedloser/Kestrel)
+
+**Digital signage for menu and info screens, with no cloud and no monthly fee.**
+
+Upload a menu, pick the screens, press push. A hub on one of your own PCs serves players on Windows, Raspberry Pi, Fire TV, Android TV, and any smart TV's browser, and every screen keeps playing when the network drops.
+
+`Rust` · `Tauri` · `React` · `TypeScript`
+
+### [Canopy](https://github.com/giftedloser/Canopy)
+
+**Modern Active Directory administration without MMC sprawl.**
+
+Browse and manage users, computers, groups, directory structure, and security or hygiene reports from one Windows-native app. Reads use integrated Windows authentication; writes require explicit elevation.
 
 `Tauri` · `React` · `TypeScript` · `Rust`
 
@@ -33,22 +67,6 @@ Read and edit local Markdown, HTML, and text files without opening a full IDE. V
 Ten focused skills for challenging ideas, initializing repositories, checking real behavior, code, security, performance, UI, and releases, and improving repository presentation. Install one pack or the complete collection.
 
 `Codex` · `Python` · `PowerShell` · `Markdown`
-
-### [Reach](https://github.com/giftedloser/Reach)
-
-**Your Windows workbench, one edge away.**
-
-Launch RDP, SSH, serial connections, local apps, scripts, and URLs from a docked desktop workspace. Reach also keeps quick notes, tasks, service operations, and Windows Credential Manager-backed passwords close at hand.
-
-`Tauri` · `React` · `Rust` · `SQLite`
-
-### [Canopy](https://github.com/giftedloser/Canopy)
-
-**Modern Active Directory administration without MMC sprawl.**
-
-Browse and manage users, computers, groups, directory structure, and security or hygiene reports from one Windows-native app. Reads use integrated Windows authentication; writes require explicit elevation.
-
-`Tauri` · `React` · `TypeScript` · `Rust`
 
 <div align="center">
   <p>
