@@ -1,20 +1,14 @@
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/a4a226e8-5050-429b-93c1-79bb1f5c052b" width="120" alt="Loser Labs Mascot" />
+<a href="https://loserlabs.dev"><img src="assets/featured/header.png" width="100%" alt="Marshall / giftedloser. Loser Labs: local-first desktop apps, IT tools, and practical Codex workflows. Focused software for IT work that should be faster, clearer, and easier to trust. LoserLabs LLC." /></a>
 
-  <h1 align="center">Marshall / <code>giftedloser</code></h1>
-  <p><strong>Local-first desktop apps, IT tools, and practical Codex workflows.</strong></p>
-  <p>I build focused software for IT work that should be faster, clearer, and easier to trust.</p>
-
-  <p>
-    <a href="https://loserlabs.dev">
-      <img src="https://img.shields.io/badge/loserlabs.dev-111111?style=for-the-badge&logoColor=white" alt="loserlabs.dev" />
-    </a>
-    <img src="https://img.shields.io/badge/OPEN_TO_FREELANCE-2ea44f?style=for-the-badge" alt="Open to Freelance" />
-    <a href="mailto:marshall@loserlabs.dev">
-      <img src="https://img.shields.io/badge/Say%20Hello-111111?style=for-the-badge&logo=gmail&logoColor=white" alt="Say Hello" />
-    </a>
-  </p>
-</div>
+<p align="center">
+  <a href="https://loserlabs.dev">
+    <img src="https://img.shields.io/badge/loserlabs.dev-111111?style=for-the-badge&logoColor=white" alt="loserlabs.dev" />
+  </a>
+  <img src="https://img.shields.io/badge/OPEN_TO_FREELANCE-2ea44f?style=for-the-badge" alt="Open to Freelance" />
+  <a href="mailto:marshall@loserlabs.dev">
+    <img src="https://img.shields.io/badge/Say%20Hello-111111?style=for-the-badge&logo=gmail&logoColor=white" alt="Say Hello" />
+  </a>
+</p>
 
 ## Featured work
 
