@@ -14,9 +14,6 @@
 
 Orbit, Moon, and Reach are the Univrs family: three Rust apps built on one shared GPUI interface kit.
 
-<table width="100%">
-<tr>
-<td>
 <blockquote><sub><em>"Orbit, Reach, and Moon aren't three random apps. <strong>They're a family</strong>. They all come out of Univrs, my private Rust monorepo, where they share one design system and are built to work together. Everything gets built, packaged, and shipped from there into the repos you see here. I build with AI, but the look and feel is all me. Design has been a side passion of mine since I was a kid, and Univrs is my taste start to finish. The controls, the padding, the buttons, and every component are custom, with <strong>no UI libraries</strong>. The part I'm proudest of is the theming: several themes, custom color palettes, and <strong>dithered halftone backgrounds</strong> I designed and generated myself in Rust. Someday I plan to make the design system public."</em></sub></blockquote>
 <br />
 <a href="https://github.com/giftedloser/orbit"><img src="assets/featured/orbit.png" width="100%" alt="Orbit: a fast, local-first terminal for Windows and macOS. Rust, GPUI." /></a>
@@ -27,9 +24,6 @@ Orbit, Moon, and Reach are the Univrs family: three Rust apps built on one share
 <br /><br />
 <a href="https://github.com/giftedloser/reach"><img src="assets/featured/reach.png" width="100%" alt="Reach: a Remote Desktop dock for Windows. Rust, GPUI." /></a>
 <blockquote><sub><em>"If you've ever had a dozen RDP sessions open and you're trying to get through a list, you know how much it sucks. Then Microsoft killed the Remote Desktop app for the new Windows App, and it still can't do <strong>RD Web or plain RDP files</strong> right. I got fed up. I just wanted <strong>every session in one place</strong> so I could fly between them without fighting my tools. So I built Reach, in <strong>Rust and GPU-rendered</strong>, the way it should've been all along."</em></sub></blockquote>
-</td>
-</tr>
-</table>
 <br /><br />
 <a href="https://github.com/giftedloser/Kestrel"><img src="assets/featured/kestrel.png" width="100%" alt="Kestrel: digital signage for menu and info screens, with no cloud and no monthly fee. Rust, Tauri, React." /></a>
 <blockquote><sub><em>"I fell in love with building live HTML dashboards and menus, some pulling from <strong>30+ free APIs</strong> at once, and I wanted to put them on real screens. I tried the big names in digital signage, and every one of them hit a wall with the kind of stuff I was making. Paying monthly just to keep hitting limits killed me. So I built my own <strong>from the ground up</strong>, a signage system that actually <strong>keeps up with how I build now</strong>."</em></sub></blockquote>
