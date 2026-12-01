@@ -3,7 +3,7 @@
 // t = 0 is the still: the terminator part way across, code on the left and the
 // rendered page on the right.
 (() => {
-  const { MONO, SANS, SERIF, INK, clamp, smooth, ramp, mix, rgba, rr, dot, drawMascot, run } = AK;
+  const { MONO, SANS, SERIF, INK, clamp, smooth, ramp, mix, rgba, rr, dot, run } = AK;
   const TEAL = [143, 217, 191], DIM = [113, 113, 122], GREY = [161, 161, 170];
   const LOOP = 8;
   const WIN = { x: 40, y: 38, w: 526, h: 282 };
@@ -152,6 +152,5 @@
     const showing = p === 1 ? "render" : p === 2 ? "code" : "code + render";
     g.fillStyle = rgba(DIM); g.textAlign = "right"; g.fillText(showing, WIN.x + WIN.w - 14, WIN.y + 14.5); g.textAlign = "left";
 
-    drawMascot(g, t, { typing: [5.6, 7.6], accent: TEAL });
   });
 })();

@@ -1,5 +1,5 @@
 // Shared pieces for the animated card stages (anim-<app>.js): the canvas, colour
-// and easing helpers, halftone ripples, sparks, and the typing mascot cameo.
+// and easing helpers, halftone ripples and sparks.
 // Each stage calls AK.run(LOOP, draw); draw(g, t) paints the frame at t seconds.
 window.AK = (() => {
   const W = 590, H = 400, DPR = 2;
@@ -38,27 +38,9 @@ window.AK = (() => {
       }
   }
 
-  // The hoodie mascot in the bottom-left corner, typing on a little dotted keyboard.
+  // The halftone mascot, for the activity card.
   const mascot = new Image();
   mascot.src = "src/mascot-halftone.png";
-  const MASCOT = { x: 14, y: 324, w: 58 };
-  function drawMascot(g, t, { typing = [0.4, 2], key = null, accent = LIME } = {}) {
-    if (!mascot.naturalWidth) return;
-    const on = t > typing[0] && t < typing[1];
-    const bob = on ? Math.abs(Math.sin(t * 22)) * 1.4 : 0;
-    const hit = key !== null && t >= key && t < key + 0.25;
-    const h = MASCOT.w * mascot.naturalHeight / mascot.naturalWidth;
-    g.globalAlpha = 0.95;
-    g.drawImage(mascot, MASCOT.x, MASCOT.y - bob + (hit ? 2 : 0), MASCOT.w, h);
-    g.globalAlpha = 1;
-    const ky = MASCOT.y + h - 6;
-    for (let i = 0; i < 9; i++) {
-      const tap = on && hash(Math.floor(t * 14) * 13 + i) > 0.8;
-      const enter = i === 8 && key !== null && t >= key - 0.05 && t < key + 0.2;
-      g.fillStyle = enter ? rgba(accent) : tap ? rgba(LIME, 0.95) : "rgba(255,255,255,0.22)";
-      g.fillRect(MASCOT.x - 2 + i * 7, ky, 5, 3.5);
-    }
-  }
 
   function run(LOOP, draw, extra = [], size = { w: W, h: H }) {
     const cv = document.getElementById("anim");
@@ -83,5 +65,5 @@ window.AK = (() => {
     });
   }
 
-  return { mascot, W, H, MONO, SANS, SERIF, WHITE, INK, LIME, clamp, smooth, ramp, lerp, mix, rgba, hex, hash, easeOutBack, rr, dot, spark, ripple, drawMascot, run };
+  return { mascot, W, H, MONO, SANS, SERIF, WHITE, INK, LIME, clamp, smooth, ramp, lerp, mix, rgba, hex, hash, easeOutBack, rr, dot, spark, ripple, run };
 })();

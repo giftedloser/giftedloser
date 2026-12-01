@@ -6,7 +6,7 @@ files in `src/`; `build.ps1` renders them to PNG with headless Microsoft Edge (`
 ## Animated cards
 
 `card.html?app=<name>&anim=1` swaps a card's screenshot for an animated stage, drawn by `anim-<name>.js`
-(Moon, Reach, Kestrel and Canopy share helpers and the typing mascot from `anim-kit.js`). The stage
+(Moon, Reach, Kestrel and Canopy share helpers from `anim-kit.js`). The stage
 draws any moment with `render(t)`, and `t = 0` is the finished still.
 
 ```powershell

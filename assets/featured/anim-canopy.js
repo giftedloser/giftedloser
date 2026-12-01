@@ -2,7 +2,7 @@
 // a password reset ripples through one leaf, and a shield glints on that one
 // elevated action. t = 0 is the still: the full canopy with the shield shown.
 (() => {
-  const { MONO, SANS, INK, WHITE, clamp, smooth, ramp, lerp, mix, rgba, hash, rr, dot, spark, ripple, drawMascot, run } = AK;
+  const { MONO, SANS, INK, WHITE, clamp, smooth, ramp, lerp, mix, rgba, hash, rr, dot, spark, ripple, run } = AK;
   const GREEN = [92, 196, 106], DARK = [28, 64, 36], BARK = [70, 110, 78], DIM = [113, 113, 122];
   const LOOP = 8;
 
@@ -124,6 +124,5 @@
       shield(g, px + 14, py + 11, b, (t - (RESET + 0.75)) / 0.55);
     }
 
-    drawMascot(g, t, { typing: [3.6, RESET], key: RESET, accent: GREEN });
   });
 })();

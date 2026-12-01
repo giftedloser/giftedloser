@@ -2,7 +2,7 @@
 // content streams up into it, then dives along the row of TVs and lights each
 // one with its menu. t = 0 is the still: the screens lit, the bird hovering.
 (() => {
-  const { MONO, SANS, INK, WHITE, clamp, smooth, ramp, lerp, mix, rgba, hash, rr, dot, spark, ripple, drawMascot, run } = AK;
+  const { MONO, SANS, INK, WHITE, clamp, smooth, ramp, lerp, mix, rgba, hash, rr, dot, spark, ripple, run } = AK;
   const RED = [236, 48, 19], CREAM = [255, 214, 170], DIM = [113, 113, 122];
   const LOOP = 8;
   const HUB = { x: 128, y: 196, w: 84, h: 50 };
@@ -152,6 +152,5 @@
     const f = flight(t);
     if (f.dive > 0.6) spark(g, f.x, f.y, 0.5, 1.2, RED);
     drawBird(g, t, f);
-    drawMascot(g, t, { typing: [0.8, 2.6], accent: RED });
   });
 })();

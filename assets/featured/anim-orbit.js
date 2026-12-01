@@ -76,13 +76,8 @@
         if (v > (BAYER[gy * 4 + gx] + 0.5) / 16) planetCells.push({ x, y, v });
       } }
 
-  const mascot = new Image();
-  mascot.src = "src/mascot-halftone.png";
-  const MASCOT = { x: 14, y: 324, w: 58 };
-
   window.ready = Promise.all([
     document.fonts.load(`500 12px ${MONO}`), document.fonts.load(`12px ${MONO}`),
-    new Promise((ok) => { if (mascot.complete) ok(); else { mascot.onload = ok; mascot.onerror = ok; } }),
   ]).then(() => {
     g.font = `12px ${MONO}`;
     CURSOR.x = TERM.x + 16 + g.measureText("orbit ❯ show version").width + 3;
@@ -221,25 +216,6 @@
     }
   }
 
-  function drawMascot(t) {
-    if (!mascot.naturalWidth) return;
-    const typing = t > 0.35 && t < T_KEY + 0.15;
-    const bob = typing ? Math.abs(Math.sin(t * 22)) * 1.4 : 0;
-    const big = t >= T_KEY && t < T_KEY + 0.25 ? 2 : 0;
-    const h = MASCOT.w * mascot.naturalHeight / mascot.naturalWidth;
-    g.globalAlpha = 0.95;
-    g.drawImage(mascot, MASCOT.x, MASCOT.y - bob + big, MASCOT.w, h);
-    g.globalAlpha = 1;
-    // A little dotted keyboard in front of it.
-    const ky = MASCOT.y + h - 6;
-    for (let i = 0; i < 9; i++) {
-      const hit = typing && hash(Math.floor(t * 14) * 13 + i) > 0.8;
-      const enter = i === 8 && t >= T_KEY - 0.05 && t < T_KEY + 0.2;
-      g.fillStyle = enter ? rgba(ORANGE) : hit ? rgba([182, 226, 31], 0.95) : "rgba(255,255,255,0.22)";
-      g.fillRect(MASCOT.x - 2 + i * 7, ky, 5, 3.5);
-    }
-  }
-
   window.LOOP = LOOP;
   window.render = (t) => {
     t = ((t % LOOP) + LOOP) % LOOP;
@@ -281,7 +257,6 @@
     drawBus(t, busFront);
     drawStack(t, busFront);
     drawTerminal(t);
-    drawMascot(t);
   };
 
   window.ready.then(() => {

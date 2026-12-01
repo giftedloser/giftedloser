@@ -2,7 +2,7 @@
 // into Reach's dock one at a time, then the cursor hops between them.
 // t = 0 is the still: every session docked, the cursor resting on one.
 (() => {
-  const { MONO, SANS, INK, WHITE, clamp, smooth, ramp, lerp, mix, rgba, hash, rr, dot, spark, ripple, drawMascot, run } = AK;
+  const { MONO, SANS, INK, WHITE, clamp, smooth, ramp, lerp, mix, rgba, hash, rr, dot, spark, ripple, run } = AK;
   const STAR = [169, 184, 255], DIM = [113, 113, 122];
   const LOOP = 8;
   const DOCK = { x: 392, y: 30, w: 180, h: 336 };
@@ -159,6 +159,5 @@
       g.restore();
     }
 
-    drawMascot(g, t, { typing: [4.5, 7.4], accent: STAR });
   });
 })();
