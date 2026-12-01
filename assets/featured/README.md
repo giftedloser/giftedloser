@@ -22,7 +22,8 @@ saves the first frame as a PNG still.
 `stats.html` draws the activity card (totals, streaks, languages and this year's graph) from
 `stats-data.js`, which `stats-data.mjs` writes from your GitHub account through the `gh` CLI. It keeps
 only daily counts and language totals. `stats.ps1` refreshes the data and renders `stats.webp` and
-`stats-still.png`; commit and push them to update the profile.
+`stats-still.png`; commit and push them to update the profile. `stats-task.ps1` does all of that,
+push included, and `stats-task.ps1 -Register` schedules it nightly on the PC it runs on.
 
 Fonts: Geist, Geist Mono and Geist Serif by Vercel, and Comforter by Robert Leuschke,
 both under the SIL Open Font License (`src/fonts/OFL.txt`).
