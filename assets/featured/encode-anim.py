@@ -23,7 +23,7 @@ frames[0].save(still, optimize=True)
 duration = round(1000 / fps)
 while True:
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=duration, loop=0,
-                   quality=quality, alpha_quality=100, method=6, minimize_size=True, allow_mixed=False)
+                   quality=quality, alpha_quality=100, method=4, minimize_size=True, allow_mixed=False)
     mb = out.stat().st_size / 1024 / 1024
     print(f"{out.name}: {len(frames)} frames, quality {quality}, {mb:.2f} MB")
     if mb <= cap or quality <= 40:

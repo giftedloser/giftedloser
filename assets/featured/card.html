@@ -80,6 +80,7 @@ const APPS = {
     sub: "Code and rendered views side by side, scrolling together.",
     chips: ["Rust", "GPUI", "Windows", "macOS"],
     stage: '<img class="shot wide" src="src/moon-shot.jpg">',
+    anim: "anim-moon.js",
   },
   reach: {
     accent: "#a9b8ff", kicker: "Univrs &middot; Remote Desktop",
@@ -88,6 +89,7 @@ const APPS = {
     sub: "A slim rail on the edge of the screen that opens into your desktops and RemoteApps.",
     chips: ["Rust", "GPUI", "Windows"],
     stage: '<img class="shot" style="left:40px;top:26px;height:470px" src="src/reach-rail.jpg"><img class="shot" style="left:150px;top:26px;height:560px" src="src/reach-panel.jpg">',
+    anim: "anim-reach.js",
   },
   kestrel: {
     accent: "#ec3013", kicker: "Digital signage",
@@ -96,6 +98,7 @@ const APPS = {
     sub: "Menus and info boards on every TV, run from one PC. No cloud, no monthly fee.",
     chips: ["Rust", "Tauri", "React", "Android"],
     stage: '<img class="shot wide" src="src/kestrel-shot.jpg">',
+    anim: "anim-kestrel.js",
   },
   canopy: {
     accent: "#5cc46a", kicker: "Active Directory",
@@ -104,6 +107,7 @@ const APPS = {
     sub: "Users, computers, groups and audit reports in one Windows app.",
     chips: ["Tauri", "React", "Rust", "MIT"],
     stage: '<img class="shot wide" src="src/canopy-shot.jpg">',
+    anim: "anim-canopy.js",
   },
   skills: {
     accent: "#b6e21f", kicker: "GiftedLoser's Codex skills",
@@ -125,7 +129,13 @@ document.getElementById("tag").textContent = app.tag;
 document.getElementById("sub").textContent = app.sub;
 document.getElementById("chips").innerHTML = app.chips.map((c) => `<span class="chip">${c}</span>`).join("");
 document.getElementById("stage").innerHTML = animated ? '<canvas id="anim"></canvas>' : app.stage;
-if (animated) { const s = document.createElement("script"); s.src = app.anim; document.body.appendChild(s); }
+// The shared kit first, then the app's stage.
+if (animated) {
+  const kit = document.createElement("script");
+  kit.src = "anim-kit.js";
+  kit.onload = () => { const s = document.createElement("script"); s.src = app.anim; document.body.appendChild(s); };
+  document.body.appendChild(kit);
+}
 </script>
 </body>
 </html>
