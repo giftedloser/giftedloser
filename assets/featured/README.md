@@ -17,5 +17,12 @@ python encode-anim.py $env:TEMP\orbit-frames 24 orbit.webp orbit-still.png 90 2.
 The first saves every frame at 2400x800; the second packs them into an animated WebP under 2 MB and
 saves the first frame as a PNG still.
 
+## Activity card
+
+`stats.html` draws the activity card (totals, streaks, languages and this year's graph) from
+`stats-data.js`, which `stats-data.mjs` writes from your GitHub account through the `gh` CLI. It keeps
+only daily counts and language totals. `stats.ps1` refreshes the data and renders `stats.webp` and
+`stats-still.png`; commit and push them to update the profile.
+
 Fonts: Geist, Geist Mono and Geist Serif by Vercel, and Comforter by Robert Leuschke,
 both under the SIL Open Font License (`src/fonts/OFL.txt`).

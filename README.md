@@ -27,13 +27,6 @@ Orbit, Moon, and Reach are the Univrs family: three Rust apps built on one share
 <a href="https://github.com/giftedloser/Canopy"><picture><source srcset="assets/featured/canopy.webp" type="image/webp" /><img src="assets/featured/canopy-still.png" width="100%" alt="Canopy: Active Directory administration without MMC sprawl. Tauri, React, Rust." /></picture></a>
 <blockquote><em>"I do AD every day, and it felt like being <strong>stuck in 1996</strong>. Digging through MMC snap-ins just to reset a password or check someone's groups wore me down. I wanted the stuff I actually do all day, like users, groups, device reports, and unlocking a locked-out account, to finally feel quick and easy. I've also been the tier-one guy without full domain rights, so I made sure it <strong>only asks for admin when it really has to</strong>. This is the tool I wish I'd had <strong>from day one</strong>."</em></blockquote>
 
-<div align="center">
-  <p>
-    <img height="180" src="https://streak-stats.demolab.com/?user=giftedloser&theme=dark&hide_border=true" alt="GitHub streak stats" />
-    <img height="180" src="https://github-readme-stats.shion.dev/api/top-langs/?username=giftedloser&theme=dark&hide_border=true&include_all_commits=true&count_private=true&layout=compact" alt="Top languages" />
-  </p>
+<br />
 
-  <a href="https://loserlabs.dev">
-    <img src="https://img.shields.io/badge/loserlabs.dev-111111?style=for-the-badge&logoColor=white" alt="loserlabs.dev" />
-  </a>
-</div>
+<picture><source srcset="assets/featured/stats.webp" type="image/webp" /><img src="assets/featured/stats-still.png" width="100%" alt="GitHub activity: contributions, current and longest streak, best day, languages, and this year's contribution graph." /></picture>

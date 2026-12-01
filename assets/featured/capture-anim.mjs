@@ -67,7 +67,9 @@ try {
   await send("Page.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 400, deviceScaleFactor: 2, mobile: false });
   await send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } });
-  await send("Page.navigate", { url: `${pathToFileURL(path.join(here, "card.html")).href}?app=${app}&anim=1` });
+  // An .html name is a page of its own (stats.html); anything else is an app card.
+  const url = app.endsWith(".html") ? pathToFileURL(path.join(here, app)).href : `${pathToFileURL(path.join(here, "card.html")).href}?app=${app}&anim=1`;
+  await send("Page.navigate", { url });
   for (let i = 0; i < 200; i++) {
     if (await evaluate("!!(document.body && document.body.dataset.ready === '1')")) break;
     if (i === 199) throw new Error("The card never finished loading.");

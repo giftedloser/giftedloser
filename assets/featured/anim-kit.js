@@ -60,15 +60,15 @@ window.AK = (() => {
     }
   }
 
-  function run(LOOP, draw, extra = []) {
+  function run(LOOP, draw, extra = [], size = { w: W, h: H }) {
     const cv = document.getElementById("anim");
-    cv.width = W * DPR; cv.height = H * DPR;
+    cv.width = size.w * DPR; cv.height = size.h * DPR;
     const g = cv.getContext("2d");
     window.LOOP = LOOP;
     window.render = (t) => {
       t = ((t % LOOP) + LOOP) % LOOP;
       g.setTransform(DPR, 0, 0, DPR, 0, 0);
-      g.clearRect(0, 0, W, H);
+      g.clearRect(0, 0, size.w, size.h);
       g.textBaseline = "middle"; g.textAlign = "left"; g.globalAlpha = 1;
       draw(g, t);
     };
@@ -83,5 +83,5 @@ window.AK = (() => {
     });
   }
 
-  return { W, H, MONO, SANS, SERIF, WHITE, INK, LIME, clamp, smooth, ramp, lerp, mix, rgba, hex, hash, easeOutBack, rr, dot, spark, ripple, drawMascot, run };
+  return { mascot, W, H, MONO, SANS, SERIF, WHITE, INK, LIME, clamp, smooth, ramp, lerp, mix, rgba, hex, hash, easeOutBack, rr, dot, spark, ripple, drawMascot, run };
 })();
