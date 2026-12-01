@@ -1,13 +1,9 @@
-<a href="https://loserlabs.dev"><img src="assets/featured/header.png" width="100%" alt="Marshall / giftedloser. Loser Labs: local-first desktop apps, IT tools, and practical Codex workflows. Focused software for IT work that should be faster, clearer, and easier to trust. LoserLabs LLC." /></a>
+<img src="assets/featured/intro.svg" width="100%" alt="Hey, I'm Marshall, giftedloser on GitHub, of Loser Labs. I build local-first desktop apps and IT tools. Software for IT work that should be faster, clearer, and easier to trust." />
 
 <p align="center">
-  <a href="https://loserlabs.dev">
-    <img src="https://img.shields.io/badge/loserlabs.dev-111111?style=for-the-badge&logoColor=white" alt="loserlabs.dev" />
-  </a>
-  <img src="https://img.shields.io/badge/OPEN_TO_FREELANCE-2ea44f?style=for-the-badge" alt="Open to Freelance" />
-  <a href="mailto:marshall@loserlabs.dev">
-    <img src="https://img.shields.io/badge/Say%20Hello-111111?style=for-the-badge&logo=gmail&logoColor=white" alt="Say Hello" />
-  </a>
+  <a href="https://loserlabs.dev"><img src="assets/featured/tile-site.png" width="32%" alt="loserlabs.dev, the lab's home on the web" /></a>
+  <a href="mailto:marshall@loserlabs.dev?subject=Freelance"><img src="assets/featured/tile-freelance.png" width="32%" alt="Open to freelance. Got an IT problem? Let's build the fix." /></a>
+  <a href="mailto:marshall@loserlabs.dev"><img src="assets/featured/tile-hello.png" width="32%" alt="Say hello: marshall@loserlabs.dev" /></a>
 </p>
 
 ## Featured work

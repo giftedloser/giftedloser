@@ -46,6 +46,7 @@
       transform: rotateY(-16deg) rotateX(7deg) rotateZ(1.5deg); transform-origin: left center; }
   .wide { left: 30px; top: 58px; width: 700px; }
   .tall { top: 34px; height: 420px; }
+  #anim { position: absolute; left: 0; top: 0; width: 590px; height: 400px; }
   .panel { background: #f7f7f5; padding: 16px; filter: brightness(.82) saturate(1.05); }
 </style>
 </head>
@@ -70,6 +71,7 @@ const APPS = {
     sub: "GPU-rendered, on a terminal engine of its own. No accounts, no telemetry.",
     chips: ["Rust", "GPUI", "Windows", "macOS"],
     stage: '<img class="shot wide" src="src/orbit-shot.jpg">',
+    anim: "anim-orbit.js",
   },
   moon: {
     accent: "#8fd9bf", kicker: "Univrs &middot; Editor",
@@ -112,14 +114,18 @@ const APPS = {
     stage: '<div class="shot wide panel" style="top:70px;width:640px"><img src="src/skills-lifecycle.svg" style="width:100%;display:block"></div>',
   },
 };
-const app = APPS[new URLSearchParams(location.search).get("app") || "orbit"];
+const params = new URLSearchParams(location.search);
+const app = APPS[params.get("app") || "orbit"];
+// card.html?app=orbit&anim=1 swaps the screenshot for the app's animated stage.
+const animated = params.has("anim") && app.anim;
 document.getElementById("card").style.setProperty("--accent", app.accent);
 document.getElementById("kicker").innerHTML = app.kicker;
 document.getElementById("brand").innerHTML = app.brand;
 document.getElementById("tag").textContent = app.tag;
 document.getElementById("sub").textContent = app.sub;
 document.getElementById("chips").innerHTML = app.chips.map((c) => `<span class="chip">${c}</span>`).join("");
-document.getElementById("stage").innerHTML = app.stage;
+document.getElementById("stage").innerHTML = animated ? '<canvas id="anim"></canvas>' : app.stage;
+if (animated) { const s = document.createElement("script"); s.src = app.anim; document.body.appendChild(s); }
 </script>
 </body>
 </html>

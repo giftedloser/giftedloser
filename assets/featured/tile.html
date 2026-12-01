@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- The three link tiles under the intro. tile.html?tile=site|freelance|hello;
+     build.ps1 renders them at 760x264 (the page zooms itself 2x). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tile</title>
+<style>
+  @font-face { font-family: "Geist"; font-weight: 400; src: url(src/fonts/Geist-Regular.ttf); }
+  @font-face { font-family: "Geist"; font-weight: 600; src: url(src/fonts/Geist-SemiBold.ttf); }
+  @font-face { font-family: "Geist Mono"; src: url(src/fonts/GeistMono-Regular.ttf); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { zoom: 2; }
+  html, body { width: 380px; height: 132px; background: transparent; overflow: hidden; }
+  body { font-family: "Geist", sans-serif; -webkit-font-smoothing: antialiased; }
+  .tile { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: #09090b; border: 1px solid rgba(255,255,255,.10); }
+  .glow { position: absolute; inset: 0; background: radial-gradient(200px 140px at 86% 50%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%); }
+  .dots { position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--accent) 55%, transparent) 1px, transparent 1.3px); background-size: 10px 10px;
+      -webkit-mask-image: radial-gradient(190px 130px at 88% 50%, #000 10%, transparent 75%); opacity: .55; }
+  .edge { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent) 40%, transparent 90%); opacity: .8; }
+  .text { position: absolute; left: 22px; top: 22px; right: 120px; }
+  .kicker { font: 400 10.5px/1 "Geist Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 7px; }
+  .title { font-weight: 600; font-size: 25px; line-height: 1.1; color: #f4f4f5; margin-top: 12px; letter-spacing: -.02em; }
+  .title.mono { font: 400 22px/1.1 "Geist Mono", monospace; letter-spacing: -.02em; }
+  .cap { font-size: 12.5px; line-height: 1.4; color: #a1a1aa; margin-top: 8px; }
+  .go { position: absolute; right: 18px; top: 16px; font: 400 15px "Geist Mono", monospace; color: #71717a; }
+  .art { position: absolute; right: 14px; bottom: 0; }
+  .live { width: 7px; height: 7px; border-radius: 50%; background: #3ee07a; box-shadow: 0 0 0 3px rgba(62,224,122,.18), 0 0 12px #3ee07a; }
+</style>
+</head>
+<body>
+<div class="tile" id="tile">
+  <div class="glow"></div><div class="dots"></div><div class="edge"></div>
+  <div class="text">
+    <div class="kicker" id="kicker"></div>
+    <div class="title" id="title"></div>
+    <div class="cap" id="cap"></div>
+  </div>
+  <div class="go">&#8599;</div>
+  <div class="art" id="art"></div>
+</div>
+<script>
+const TILES = {
+  site: {
+    accent: "#b6e21f", kicker: "the lab",
+    title: '<span class="mono">loserlabs.dev</span>', mono: true,
+    cap: "the lab's home on the web",
+    art: '<div style="width:112px;height:104px;overflow:hidden"><img src="src/mascot-halftone.png" style="width:112px;display:block;margin-top:-4px"></div>',
+  },
+  freelance: {
+    accent: "#3ee07a", kicker: '<i class="live"></i>status: available',
+    title: "Open to freelance",
+    cap: "Got an IT problem? Let's build the fix.",
+    art: '<svg width="96" height="110" viewBox="0 0 96 110" fill="none" stroke="#3ee07a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+         '<path d="M66 30 C55 25 43 32 43 44 C43 48 44 51 46 54 L20 80 C15 85 15 92 20 97 C25 102 32 102 37 97 L63 71 C66 73 70 74 74 74 C86 74 93 62 88 50 L77 61 L66 59 L64 48 Z"/><circle cx="28" cy="89" r="3"/>' +
+         '<path d="M84 18 L84 30 M78 24 L90 24 M22 40 L22 48 M18 44 L26 44" stroke="#ff4f9a"/></svg>',
+  },
+  hello: {
+    accent: "#ff4f9a", kicker: "inbox open",
+    title: "Say hello",
+    cap: "marshall@loserlabs.dev",
+    art: '<svg width="110" height="104" viewBox="0 0 110 104" fill="none" stroke="#ff4f9a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+         '<path d="M16 46 C15 42 18 40 22 40 L86 38 C90 38 92 41 92 44 L94 86 C94 90 91 92 87 92 L24 93 C20 93 18 90 18 86 Z"/>' +
+         '<path d="M18 44 L54 70 L92 42"/>' +
+         '<path d="M70 18 C74 10 84 12 82 20 C80 26 72 28 70 34 C68 28 60 26 58 20 C56 12 66 10 70 18 Z" stroke="#b6e21f"/></svg>',
+  },
+};
+const t = TILES[new URLSearchParams(location.search).get("tile") || "site"];
+document.getElementById("tile").style.setProperty("--accent", t.accent);
+document.getElementById("kicker").innerHTML = t.kicker;
+const title = document.getElementById("title");
+title.innerHTML = t.title;
+if (t.mono) title.classList.add("mono");
+document.getElementById("cap").textContent = t.cap;
+document.getElementById("art").innerHTML = t.art;
+</script>
+</body>
+</html>

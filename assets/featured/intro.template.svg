@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="Hey, I'm Marshall, giftedloser on GitHub, of Loser Labs. I build local-first desktop apps and IT tools.">
+  <!-- The profile intro. make-intro.ps1 fills the __FONT_*__ and __MASCOT__
+       placeholders with the files in src/ and writes intro.svg. -->
+  <style>
+    @font-face { font-family: "GSerif"; src: url(data:font/ttf;base64,__FONT_SERIF__); }
+    @font-face { font-family: "GMono"; src: url(data:font/ttf;base64,__FONT_MONO__); }
+    @font-face { font-family: "GSans"; font-weight: 400; src: url(data:font/ttf;base64,__FONT_REGULAR__); }
+    @font-face { font-family: "GSans"; font-weight: 600; src: url(data:font/ttf;base64,__FONT_SEMIBOLD__); }
+
+    .kicker { font: 400 17px "GMono", monospace; letter-spacing: 3px; fill: #b6e21f; }
+    .name-serif { font: 400 124px "GSerif", serif; fill: #f4f4f5; letter-spacing: -2px; }
+    .name-mono { font: 400 86px "GMono", monospace; fill: #b6e21f; letter-spacing: -2px; }
+    .name-mono tspan.at { fill: #52525b; }
+    .name-sans { font: 600 104px "GSans", sans-serif; fill: #f4f4f5; letter-spacing: -4px; }
+    .label { font: 400 15px "GMono", monospace; letter-spacing: 2px; fill: #71717a; }
+    .lead { font: 600 27px "GSans", sans-serif; fill: #f4f4f5; letter-spacing: -.3px; }
+    .sub { font: 400 18px "GSans", sans-serif; fill: #a1a1aa; }
+    .note { font: 400 15px "GMono", monospace; fill: #b6e21f; letter-spacing: 1px; }
+
+    /* Three names, three seconds each, rising in and out. */
+    .cycle { opacity: 0; animation: cycle 9s infinite both; }
+    .n1 { opacity: 1; animation-delay: 0s; }
+    .n2 { animation-delay: 3s; }
+    .n3 { animation-delay: 6s; }
+    @keyframes cycle {
+      0% { opacity: 0; transform: translateY(26px); }
+      4% { opacity: 1; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(0); }
+      34% { opacity: 0; transform: translateY(-26px); }
+      100% { opacity: 0; transform: translateY(-26px); }
+    }
+    .caret { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Hand-drawn arrows bobbing toward the projects. */
+    .arrow { fill: none; stroke: #b6e21f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: bob 1.6s ease-in-out infinite; }
+    .a2 { animation-delay: .2s; stroke: #ff4f9a; }
+    .a3 { animation-delay: .4s; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(12px); } }
+    .eyes { animation: glow 2.4s ease-in-out infinite; }
+    @keyframes glow { 0%, 100% { opacity: .35; } 50% { opacity: .8; } }
+  </style>
+
+  <defs>
+    <clipPath id="frame"><rect x="0.5" y="0.5" width="1199" height="599" rx="24"/></clipPath>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="6.5" cy="6.5" r="1.4" fill="#b6e21f"/>
+    </pattern>
+    <radialGradient id="fieldFade" cx="0.74" cy="0.6" r="0.62">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fieldMask"><rect width="1200" height="600" fill="url(#fieldFade)"/></mask>
+    <radialGradient id="limeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b6e21f" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#b6e21f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinkGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff4f9a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff4f9a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" x2="1">
+      <stop offset=".1" stop-color="#b6e21f" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#b6e21f"/>
+      <stop offset=".75" stop-color="#ff4f9a"/>
+      <stop offset="1" stop-color="#ff4f9a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="600" fill="#08080a"/>
+    <ellipse cx="930" cy="360" rx="420" ry="330" fill="url(#limeGlow)"/>
+    <ellipse cx="1120" cy="40" rx="300" ry="200" fill="url(#pinkGlow)"/>
+    <rect width="1200" height="600" fill="url(#dots)" mask="url(#fieldMask)" opacity=".55"/>
+    <rect x="0" y="0" width="1200" height="1.5" fill="url(#edge)"/>
+
+    <!-- The mascot, as a halftone, sitting on the bottom edge. -->
+    <image x="740" y="30" width="470" height="542" preserveAspectRatio="xMidYMax meet" href="data:image/png;base64,__MASCOT__"/>
+    <g class="eyes" fill="#d9ff3a">
+      <circle cx="936" cy="237" r="22" opacity=".5"/>
+      <circle cx="1052" cy="237" r="22" opacity=".5"/>
+    </g>
+
+    <text class="kicker" x="64" y="98">HEY, I'M</text>
+
+    <g class="cycle n1">
+      <text class="name-serif" x="58" y="218">Marshall</text>
+      <text class="label" x="66" y="262">// THE HUMAN</text>
+    </g>
+    <g class="cycle n2">
+      <text class="name-mono" x="62" y="206"><tspan class="at">@</tspan>giftedloser<tspan class="caret">_</tspan></text>
+      <text class="label" x="66" y="262">// ON GITHUB</text>
+    </g>
+    <g class="cycle n3">
+      <text class="name-sans" x="58" y="210">Loser Labs</text>
+      <text class="label" x="66" y="262">// LOSERLABS LLC</text>
+    </g>
+
+    <text class="lead" x="64" y="346">I build local-first desktop apps and IT tools.</text>
+    <text class="sub" x="64" y="390">Software for IT work that should be faster, clearer, and easier to trust.</text>
+
+    <text class="note" x="66" y="490" transform="rotate(-3 66 490)">the good stuff is down here</text>
+    <path class="arrow" d="M 396 474 C 426 466, 454 488, 442 520 C 436 536, 428 548, 424 562 M 410 548 L 424 564 L 440 550"/>
+    <path class="arrow a2" d="M 506 482 C 492 502, 522 516, 508 544 C 504 552, 502 558, 502 566 M 488 552 L 502 568 L 516 554"/>
+    <path class="arrow a3" d="M 590 476 C 616 490, 578 508, 596 536 C 600 544, 602 554, 602 564 M 588 552 L 602 568 L 616 554"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="599" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".09"/>
+</svg>
