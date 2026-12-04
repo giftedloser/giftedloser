@@ -11,70 +11,23 @@
 
 <br />
 
-## Univrs
+<a href="https://github.com/giftedloser/orbit"><picture><source srcset="assets/featured/orbit.webp" type="image/webp" /><img src="assets/featured/orbit-still.png" width="100%" alt="Orbit: a fast, local-first terminal for Windows and macOS. Rust, GPUI." /></picture></a>
+<p align="center"><sub>I wanted a terminal with every feature I use, a few I'd never seen in one, and a look that's mine.</sub></p>
 
-Three Rust apps on one shared interface kit, in active development.
+<a href="https://github.com/giftedloser/moon"><picture><source srcset="assets/featured/moon.webp" type="image/webp" /><img src="assets/featured/moon-still.png" width="100%" alt="Moon: a plain-text editor with Markdown and HTML previews. Rust, GPUI." /></picture></a>
+<p align="center"><sub>I wanted Markdown and HTML rendering inside my editor, without bouncing out to a browser to see what I'd written.</sub></p>
 
-<table>
-  <tr>
-    <td width="72" valign="top"><a href="https://github.com/giftedloser/orbit"><img src="assets/site/icon-orbit.png" width="56" alt="" /></a></td>
-    <td valign="top">
-      <b><a href="https://github.com/giftedloser/orbit">Orbit</a></b><br />
-      A GPU-rendered terminal for Windows and macOS, on an engine I wrote from scratch in Rust.<br />
-      <sub>I wanted a terminal with every feature I use, a few I'd never seen in one, and a look that's mine.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="72" valign="top"><a href="https://github.com/giftedloser/moon"><img src="assets/site/icon-moon.png" width="56" alt="" /></a></td>
-    <td valign="top">
-      <b><a href="https://github.com/giftedloser/moon">Moon</a></b><br />
-      A Markdown and HTML editor with a real render built in, code and page side by side.<br />
-      <sub>I wanted Markdown and HTML rendering inside my editor, without bouncing out to a browser to see what I'd written.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="72" valign="top"><a href="https://github.com/giftedloser/reach"><img src="assets/site/icon-reach.png" width="56" alt="" /></a></td>
-    <td valign="top">
-      <b><a href="https://github.com/giftedloser/reach">Reach</a></b><br />
-      A Remote Desktop dock for Windows: a slim rail on the edge of your screen that opens into every desktop and RemoteApp you use.<br />
-      <sub>Microsoft retired its Remote Desktop app and its RD feed support, and the Windows App that replaced it still doesn't support them. So I built the client I needed.</sub>
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/giftedloser/reach"><picture><source srcset="assets/featured/reach.webp" type="image/webp" /><img src="assets/featured/reach-still.png" width="100%" alt="Reach: a Remote Desktop dock for Windows. Rust, GPUI." /></picture></a>
+<p align="center"><sub>Microsoft retired its Remote Desktop app and its RD feed support, and the Windows App that replaced it still doesn't support them. So I built the client I needed.</sub></p>
 
-## Tools
+<a href="https://github.com/giftedloser/kestrel"><picture><source srcset="assets/featured/kestrel.webp" type="image/webp" /><img src="assets/featured/kestrel-still.png" width="100%" alt="Kestrel: digital signage for menu and info screens, with no cloud and no monthly fee. Rust, Tauri, React." /></picture></a>
+<p align="center"><sub>Every signage tool I tried felt dated and locked down. I wanted one that was modern, easy to run, open to modding, and mine.</sub></p>
 
-Shipped and stable.
-
-<table>
-  <tr>
-    <td width="72" valign="top"><a href="https://github.com/giftedloser/kestrel"><img src="assets/site/icon-kestrel.png" width="56" alt="" /></a></td>
-    <td valign="top">
-      <b><a href="https://github.com/giftedloser/kestrel">Kestrel</a></b><br />
-      Signage that runs on your own hardware and puts anything on a screen: video, PDFs, live web pages, full HTML builds.<br />
-      <sub>Every signage tool I tried felt dated and locked down. I wanted one that was modern, easy to run, open to modding, and mine.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="72" valign="top"><a href="https://github.com/giftedloser/canopy"><img src="assets/site/icon-canopy.png" width="56" alt="" /></a></td>
-    <td valign="top">
-      <b><a href="https://github.com/giftedloser/canopy">Canopy</a></b><br />
-      Active Directory administration for IT help desks: users, devices, groups and reports, scoped to just the OUs you work in.<br />
-      <sub>Help desk work in AD means bouncing between dated consoles for basic tasks. I wanted one fast tool with real quality-of-life features, led by fuzzy search across the whole directory.</sub>
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/giftedloser/canopy"><picture><source srcset="assets/featured/canopy.webp" type="image/webp" /><img src="assets/featured/canopy-still.png" width="100%" alt="Canopy: Active Directory administration without MMC sprawl. Tauri, React, Rust." /></picture></a>
+<p align="center"><sub>Help desk work in AD means bouncing between dated consoles for basic tasks. I wanted one fast tool with real quality-of-life features, led by fuzzy search across the whole directory.</sub></p>
 
 <br />
 
-<p align="center">
-  <a href="https://github.com/giftedloser/orbit"><img src="assets/site/orbit.webp" width="49%" alt="Orbit with two terminal panes over its ember theme" /></a>
-  <a href="https://github.com/giftedloser/moon"><img src="assets/site/moon.webp" width="49%" alt="Moon with Markdown source beside its preview" /></a>
-  <a href="https://github.com/giftedloser/reach"><img src="assets/site/reach.webp" width="49%" alt="Reach docked on the edge of the screen" /></a>
-  <a href="https://github.com/giftedloser/kestrel"><img src="assets/site/kestrel.webp" width="49%" alt="Kestrel's screens grouped by venue, each with a live screenshot" /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/giftedloser/canopy"><img src="assets/site/canopy.webp" width="49%" alt="Canopy's dashboard" /></a>
-</p>
+<picture><source srcset="assets/featured/stats.webp" type="image/webp" /><img src="assets/featured/stats-still.png" width="100%" alt="GitHub activity: contributions, current and longest streak, best day, languages, and this year's contribution graph." /></picture>
 
 <p align="center"><sub>© 2026 Loser Labs LLC</sub></p>
