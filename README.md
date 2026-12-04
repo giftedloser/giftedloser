@@ -1,32 +1,80 @@
-<img src="assets/featured/intro.svg" width="100%" alt="Local-first desktop apps and IT tools." />
+<a href="https://loserlabs.dev"><img src="assets/site/banner.png" width="100%" alt="Loser Labs" /></a>
+
+<p align="center">I'm Marshall, a solo developer and technical analyst based in Denver.<br />I work in IT and build software on my own time. Everything here is designed, built and shipped by me,<br />and I take on freelance software and infrastructure work.</p>
 
 <p align="center">
-  <a href="https://loserlabs.dev"><img src="assets/featured/tile-site.png" width="32%" alt="loserlabs.dev, the lab's home on the web" /></a>
-  <a href="mailto:marshall@loserlabs.dev?subject=Freelance"><img src="assets/featured/tile-freelance.png" width="32%" alt="Open to freelance. Got an IT problem? Let's build the fix." /></a>
-  <a href="mailto:marshall@loserlabs.dev"><img src="assets/featured/tile-hello.png" width="32%" alt="Say hello: marshall@loserlabs.dev" /></a>
+  <a href="https://loserlabs.dev">loserlabs.dev</a> ·
+  <a href="mailto:marshall@loserlabs.dev">Contact</a> ·
+  <a href="https://x.com/prodbymongo">X</a> ·
+  <a href="https://linkedin.com/in/marshalljarvis">LinkedIn</a>
 </p>
 
-## Featured work
-
-Orbit, Moon, and Reach are the Univrs family: three Rust apps built on one shared GPUI interface kit.
-
-<blockquote><em>"Orbit, Reach, and Moon aren't three random apps. <strong>They're a family</strong>. They all come out of Univrs, my private Rust monorepo, where they share one design system and one look. Everything gets built, packaged, and shipped from there into the repos you see here. I build with AI, but the look and feel is all me. Design has been a side passion of mine since I was a kid, and Univrs is my taste start to finish. The controls, the padding, the buttons, and every component are custom, with <strong>no component libraries</strong>, just GPUI underneath. The part I'm proudest of is the theming: several themes, custom color palettes, and <strong>dithered halftone backgrounds</strong> I designed and generated myself in Rust. The design system ships inside each app's repo, under that app's license."</em></blockquote>
-<br />
-<a href="https://github.com/giftedloser/orbit"><picture><source srcset="assets/featured/orbit.webp" type="image/webp" /><img src="assets/featured/orbit-still.png" width="100%" alt="Orbit: a fast, local-first terminal for Windows and macOS. Rust, GPUI." /></picture></a>
-<blockquote><em>"Networking is my trade, and a terminal is where I live. Every one I tried had something I loved, but none of them felt like mine, and I was sick of bouncing between apps just to do my job. I wanted <strong>PuTTY-style session controls</strong>, serial and SSH side by side, and <strong>broadcast input</strong> so I could hit a whole stack of switches at once. And I wanted it to look exactly the way I saw it in my head. So I built it myself. Now one keystroke reaches every switch in the stack, and Orbit is <strong>100% mine</strong>."</em></blockquote>
-<br /><br />
-<a href="https://github.com/giftedloser/moon"><picture><source srcset="assets/featured/moon.webp" type="image/webp" /><img src="assets/featured/moon-still.png" width="100%" alt="Moon: a plain-text editor with Markdown and HTML previews. Rust, GPUI." /></picture></a>
-<blockquote><em>"I was a heavily customized Notepad++ user for years. I loved it, but it was never quite what I wanted. Then AI flipped how I work, and suddenly I was living in HTML and Markdown. My screen was chaos: raw HTML in Notepad++, the rendered page in a browser, and Markdown files I never had a real way to view without some third-party tool. I couldn't take it anymore, so I built the editor I'd always wanted. Moon puts the raw code, a <strong>live interactive HTML render</strong>, and <strong>real Markdown rendering</strong> in one window, and it saves like a scratchpad so I can just think and go. Three windows became one, and <strong>this one's my baby</strong>."</em></blockquote>
-<br /><br />
-<a href="https://github.com/giftedloser/reach"><picture><source srcset="assets/featured/reach.webp" type="image/webp" /><img src="assets/featured/reach-still.png" width="100%" alt="Reach: a Remote Desktop dock for Windows. Rust, GPUI." /></picture></a>
-<blockquote><em>"If you've ever had a dozen RDP sessions open and you're trying to get through a list, you know the grind. Then Microsoft killed the Remote Desktop app for the new Windows App, and it still can't handle <strong>plain RDP files</strong> the way I need. I got fed up. I just wanted <strong>every session in one place</strong> so I could fly between them without fighting my tools. So I built Reach. Today it runs desktops and RemoteApps from plain RDP files, and <strong>RD Web feed subscriptions</strong> are next on the roadmap. Now every desktop I work in is one keystroke away."</em></blockquote>
-<br /><br />
-<a href="https://github.com/giftedloser/Kestrel"><picture><source srcset="assets/featured/kestrel.webp" type="image/webp" /><img src="assets/featured/kestrel-still.png" width="100%" alt="Kestrel: digital signage for menu and info screens, with no cloud and no monthly fee. Rust, Tauri, React." /></picture></a>
-<blockquote><em>"I fell in love with building live HTML dashboards and menus, some pulling from <strong>30+ free APIs</strong> at once, and I wanted to put them on real screens. I tried the big names in digital signage, and every one of them hit a wall with the kind of stuff I was making. Paying monthly just to keep hitting limits killed me. So I built my own <strong>from the ground up</strong>, a signage system that actually <strong>keeps up with how I build now</strong>."</em></blockquote>
-<br /><br />
-<a href="https://github.com/giftedloser/Canopy"><picture><source srcset="assets/featured/canopy.webp" type="image/webp" /><img src="assets/featured/canopy-still.png" width="100%" alt="Canopy: Active Directory administration without MMC sprawl. Tauri, React, Rust." /></picture></a>
-<blockquote><em>"I do AD every day, and it felt like being <strong>stuck in 1996</strong>. Digging through MMC snap-ins just to reset a password or check someone's groups wore me down. I wanted the stuff I actually do all day, like users, groups, device reports, and unlocking a locked-out account, to finally feel quick and easy. I've also been the tier-one guy without full domain rights, so I made sure it <strong>only asks for admin when it really has to</strong>. This is the tool I wish I'd had <strong>from day one</strong>."</em></blockquote>
-
 <br />
 
-<picture><source srcset="assets/featured/stats.webp" type="image/webp" /><img src="assets/featured/stats-still.png" width="100%" alt="GitHub activity: contributions, current and longest streak, best day, languages, and this year's contribution graph." /></picture>
+## Univrs
+
+Three Rust apps on one shared interface kit, in active development.
+
+<table>
+  <tr>
+    <td width="72" valign="top"><a href="https://github.com/giftedloser/orbit"><img src="assets/site/icon-orbit.png" width="56" alt="" /></a></td>
+    <td valign="top">
+      <b><a href="https://github.com/giftedloser/orbit">Orbit</a></b><br />
+      A GPU-rendered terminal for Windows and macOS, on an engine I wrote from scratch in Rust.<br />
+      <sub>I wanted a terminal with every feature I use, a few I'd never seen in one, and a look that's mine.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="72" valign="top"><a href="https://github.com/giftedloser/moon"><img src="assets/site/icon-moon.png" width="56" alt="" /></a></td>
+    <td valign="top">
+      <b><a href="https://github.com/giftedloser/moon">Moon</a></b><br />
+      A Markdown and HTML editor with a real render built in, code and page side by side.<br />
+      <sub>I wanted Markdown and HTML rendering inside my editor, without bouncing out to a browser to see what I'd written.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="72" valign="top"><a href="https://github.com/giftedloser/reach"><img src="assets/site/icon-reach.png" width="56" alt="" /></a></td>
+    <td valign="top">
+      <b><a href="https://github.com/giftedloser/reach">Reach</a></b><br />
+      A Remote Desktop dock for Windows: a slim rail on the edge of your screen that opens into every desktop and RemoteApp you use.<br />
+      <sub>Microsoft retired its Remote Desktop app and its RD feed support, and the Windows App that replaced it still doesn't support them. So I built the client I needed.</sub>
+    </td>
+  </tr>
+</table>
+
+## Tools
+
+Shipped and stable.
+
+<table>
+  <tr>
+    <td width="72" valign="top"><a href="https://github.com/giftedloser/kestrel"><img src="assets/site/icon-kestrel.png" width="56" alt="" /></a></td>
+    <td valign="top">
+      <b><a href="https://github.com/giftedloser/kestrel">Kestrel</a></b><br />
+      Signage that runs on your own hardware and puts anything on a screen: video, PDFs, live web pages, full HTML builds.<br />
+      <sub>Every signage tool I tried felt dated and locked down. I wanted one that was modern, easy to run, open to modding, and mine.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="72" valign="top"><a href="https://github.com/giftedloser/canopy"><img src="assets/site/icon-canopy.png" width="56" alt="" /></a></td>
+    <td valign="top">
+      <b><a href="https://github.com/giftedloser/canopy">Canopy</a></b><br />
+      Active Directory administration for IT help desks: users, devices, groups and reports, scoped to just the OUs you work in.<br />
+      <sub>Help desk work in AD means bouncing between dated consoles for basic tasks. I wanted one fast tool with real quality-of-life features, led by fuzzy search across the whole directory.</sub>
+    </td>
+  </tr>
+</table>
+
+<br />
+
+<p align="center">
+  <a href="https://github.com/giftedloser/orbit"><img src="assets/site/orbit.webp" width="49%" alt="Orbit with two terminal panes over its ember theme" /></a>
+  <a href="https://github.com/giftedloser/moon"><img src="assets/site/moon.webp" width="49%" alt="Moon with Markdown source beside its preview" /></a>
+  <a href="https://github.com/giftedloser/reach"><img src="assets/site/reach.webp" width="49%" alt="Reach docked on the edge of the screen" /></a>
+  <a href="https://github.com/giftedloser/kestrel"><img src="assets/site/kestrel.webp" width="49%" alt="Kestrel's screens grouped by venue, each with a live screenshot" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/giftedloser/canopy"><img src="assets/site/canopy.webp" width="49%" alt="Canopy's dashboard" /></a>
+</p>
+
+<p align="center"><sub>© 2026 Loser Labs LLC</sub></p>
