@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- The activity card for the profile README: contributions, streaks, languages
-     and this year's graph, from stats-data.js (written by stats-data.mjs).
-     stats.ps1 refreshes the data and renders stats.webp and stats-still.png. -->
+<!-- The activity card for the profile README, in the loserlabs.dev style: cream ink on night paper,
+     with this year's contributions as halftone dots that grow with the day's count.
+     Data comes from stats-data.js (written by stats-data.mjs); stats.ps1 or stats.sh renders stats.png. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,25 +9,87 @@
 <style>
   @font-face { font-family: "Geist"; font-weight: 400; src: url(src/fonts/Geist-Regular.ttf); }
   @font-face { font-family: "Geist"; font-weight: 500; src: url(src/fonts/Geist-Medium.ttf); }
-  @font-face { font-family: "Geist"; font-weight: 600; src: url(src/fonts/Geist-SemiBold.ttf); }
   @font-face { font-family: "Geist Mono"; src: url(src/fonts/GeistMono-Regular.ttf); }
   @font-face { font-family: "Geist Serif"; src: url(src/fonts/GeistSerif-Regular.ttf); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 400px; background: transparent; overflow: hidden; }
-  :root { --lime: #b6e21f; --pink: #ff4f9a; }
-  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #09090b; border: 1px solid rgba(255,255,255,.09); }
-  .glow { position: absolute; inset: 0; background:
-      radial-gradient(520px 260px at 82% 100%, color-mix(in srgb, var(--lime) 16%, transparent), transparent 70%),
-      radial-gradient(300px 200px at 96% 6%, color-mix(in srgb, var(--pink) 14%, transparent), transparent 70%),
-      radial-gradient(420px 240px at 4% 0%, color-mix(in srgb, var(--lime) 8%, transparent), transparent 70%); }
-  .edge { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lime) 70%, transparent) 35%, color-mix(in srgb, var(--pink) 60%, transparent) 70%, transparent); }
-  #anim { position: absolute; inset: 0; width: 1200px; height: 400px; }
+  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #0A0B0D; border: 1px solid rgba(242,242,240,.12); }
+  #c { position: absolute; inset: 0; width: 1200px; height: 400px; }
 </style>
 </head>
 <body>
-<div class="card"><div class="glow"></div><div class="edge"></div><canvas id="anim"></canvas></div>
-<script src="anim-kit.js"></script>
+<div class="card"><canvas id="c" width="2400" height="800"></canvas></div>
 <script src="stats-data.js"></script>
-<script src="anim-stats.js"></script>
+<script>
+(async () => {
+  const S = window.STATS;
+  const INK = "242,242,240", MONO = '"Geist Mono", monospace', SANS = '"Geist", sans-serif', SERIF = '"Geist Serif", serif';
+  const ink = (a) => `rgba(${INK},${a})`;
+  const fmt = (n) => n.toLocaleString("en-US");
+  const day = (iso, o = { month: "short", day: "numeric" }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { ...o, timeZone: "UTC" });
+  await Promise.all([`14px ${MONO}`, `19px ${SANS}`, `40px ${SERIF}`].map((f) => document.fonts.load(f)));
+
+  const g = document.getElementById("c").getContext("2d");
+  g.scale(2, 2);
+  g.textBaseline = "alphabetic";
+  const text = (s, x, y, font, color, spacing = "0px") => { g.font = font; g.letterSpacing = spacing; g.fillStyle = color; g.fillText(s, x, y); g.letterSpacing = "0px"; return g.measureText(s).width; };
+  const label = (s, x, y, a = 0.55) => text(s.toUpperCase(), x, y, `14px ${MONO}`, ink(a), "0.2em");
+  const dot = (x, y, r, a) => { g.fillStyle = ink(a); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+
+  // A few stars, as on the app cards. Seeded, so every render is the same.
+  let seed = 2255;
+  const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 200; i++) { const r = rand(); g.fillStyle = ink((0.06 + 0.3 * r * r) * 0.6); g.fillRect(rand() * 1200, rand() * 400, 1, 1); }
+
+  // Total, and where it comes from.
+  label(`Activity · @${S.login}`, 64, 70);
+  text(fmt(S.total), 62, 140, `64px ${SERIF}`, ink(1));
+  text(`contributions since ${day(S.since, { month: "short", year: "numeric" })} · ${fmt(S.year)} this year`, 64, 172, `19px ${SANS}`, ink(0.62));
+
+  // Streaks and best day.
+  const blocks = [
+    { v: S.current.n, unit: S.current.n === 1 ? "day" : "days", k: "Streak", d: S.current.n ? `${day(S.current.start)} to ${day(S.current.end)}` : "starts today" },
+    { v: S.longest.n, unit: "days", k: "Longest", d: `${day(S.longest.start)} to ${day(S.longest.end)}` },
+    { v: S.best.c, unit: "", k: "Best day", d: day(S.best.date) },
+  ];
+  blocks.forEach((b, i) => {
+    const x = 548 + i * 152;
+    if (i) { g.fillStyle = ink(0.1); g.fillRect(x - 26, 82, 1, 90); }
+    const w = text(String(b.v), x, 124, `44px ${SERIF}`, ink(1));
+    if (b.unit) text(b.unit, x + w + 8, 124, `19px ${SANS}`, ink(0.62));
+    label(b.k, x, 150, 0.5);
+    text(b.d, x, 172, `14px ${MONO}`, ink(0.62));
+  });
+
+  // This year's graph: one column per week, Sunday at the top. Dot size grows with the day's count.
+  const PITCH = 20.6, GX = 74, GY = 236;
+  const cells = [];
+  S.weeks.forEach((week, w) => week.forEach((c, d) => { if (c !== null) cells.push({ w, d, c, x: GX + w * PITCH, y: GY + d * PITCH }); }));
+  const counts = cells.map((c) => c.c).filter((c) => c > 0).sort((a, b) => a - b);
+  const cap = counts[Math.floor(counts.length * 0.95)] || 1;
+  const level = (c) => Math.min(1, Math.log1p(c) / Math.log1p(cap));
+  for (const m of S.months) label(m.label, GX + m.week * PITCH - 4, GY - 26, 0.4);
+  cells.forEach((cell, i) => {
+    const streak = i >= cells.length - S.current.n;
+    if (!cell.c) return dot(cell.x, cell.y, 1.1, 0.22);
+    const k = level(cell.c);
+    dot(cell.x, cell.y, 2.2 + 6.2 * k, streak ? 1 : 0.35 + 0.6 * k);
+  });
+  const today = cells[cells.length - 1];
+  g.beginPath(); g.arc(today.x, today.y, 11, 0, Math.PI * 2); g.strokeStyle = ink(0.7); g.lineWidth = 1.2; g.stroke();
+
+  // Languages across the five app repos: name, share, and a row of dots as long as the share.
+  const LX = 1006, LW = 130;
+  label("Languages", LX, 70);
+  S.languages.slice(0, 4).forEach((l, i) => {
+    const y = 98 + i * 26;
+    text(l.name, LX, y, `13px ${MONO}`, ink(0.85));
+    g.textAlign = "right"; text(`${Math.round(l.share * 100)}%`, LX + LW, y, `13px ${MONO}`, ink(0.5)); g.textAlign = "left";
+    const n = Math.max(1, Math.round(l.share * (LW / 5)));
+    for (let j = 0; j < n; j++) dot(LX + 2 + j * 5, y + 8, 1.5, 0.8);
+  });
+  document.body.dataset.ready = "1";
+})();
+</script>
 </body>
 </html>

@@ -4,8 +4,7 @@
 #   assets\featured\stats-task.ps1              refresh and push now
 #   assets\featured\stats-task.ps1 -Register    do that every night at 11 pm
 #
-# Needs: git with push access, the gh CLI signed in, Node 22+, Python with
-# Pillow, and Microsoft Edge.
+# Needs: git with push access, the gh CLI signed in, Node 22+, and Microsoft Edge.
 param([switch]$Register, [string]$At = "11:00pm")
 $ErrorActionPreference = "Stop"
 $repo = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
@@ -26,7 +25,7 @@ if (git status --porcelain) { throw "The profile repo has uncommitted changes, s
 git checkout -q main
 git pull -q --ff-only
 & (Join-Path $PSScriptRoot "stats.ps1")
-git add assets/featured/stats-data.js assets/featured/stats.webp assets/featured/stats-still.png
+git add assets/featured/stats-data.js assets/featured/stats.png
 git diff --cached --quiet
 if ($LASTEXITCODE) {
     git commit -q -m "Refresh activity card"
