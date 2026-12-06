@@ -38,8 +38,15 @@ foreach ($shot in $shots) {
                 ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
             Write-Warning "$name timed out (try $try)"
         }
-        Start-Sleep -Milliseconds 300
-        Remove-Item -LiteralPath $profile -Recurse -Force -ErrorAction SilentlyContinue
+        # Edge's helper processes can hold its temporary profile for a moment after the shot.
+        # Stop any left over, then remove the folder, retrying briefly; a leftover folder never fails the run.
+        Get-CimInstance Win32_Process -Filter "Name = 'msedge.exe'" | Where-Object { $_.CommandLine -like "*$profile*" } |
+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+        foreach ($wait in 1..10) {
+            Start-Sleep -Milliseconds 300
+            try { if (Test-Path -LiteralPath $profile) { Remove-Item -LiteralPath $profile -Recurse -Force -ErrorAction Stop }; break }
+            catch { if ($wait -eq 10) { Write-Warning "Couldn't remove $profile; delete it later." } }
+        }
         if ((Test-Path $out) -and (Get-Item $out).LastWriteTimeUtc -gt $before) { $done = $true; break }
     }
     if (-not $done) { throw "No image for $name" }
