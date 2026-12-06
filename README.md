@@ -12,13 +12,9 @@
 <br />
 
 <a href="https://github.com/giftedloser/orbit"><img src="assets/featured/orbit.png" width="100%" alt="Orbit: a terminal on an engine of its own. Rust, GPUI, Windows, macOS." /></a>
-
 <a href="https://github.com/giftedloser/moon"><img src="assets/featured/moon.png" width="100%" alt="Moon: Markdown and HTML, rendered. Rust, GPUI, Windows, macOS." /></a>
-
 <a href="https://github.com/giftedloser/reach"><img src="assets/featured/reach.png" width="100%" alt="Reach: a dock for Remote Desktop on Windows. Rust, GPUI." /></a>
-
 <a href="https://github.com/giftedloser/kestrel"><img src="assets/featured/kestrel.png" width="100%" alt="Kestrel: signage on your own hardware. Rust, TypeScript, Tauri. Windows, Android, Raspberry Pi." /></a>
-
 <a href="https://github.com/giftedloser/canopy"><img src="assets/featured/canopy.png" width="100%" alt="Canopy: Active Directory for help desks. TypeScript, Rust, Tauri, Windows." /></a>
 
 <br />
