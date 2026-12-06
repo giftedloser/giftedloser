@@ -1,29 +1,36 @@
 # Featured cards
 
-The header and the six cards in the profile README. `header.html` is the header, and `make-halftone.ps1` redraws the mascot as the halftone it uses. `card.html?app=<name>` lays out one card from the
-files in `src/`; `build.ps1` renders them to PNG with headless Microsoft Edge (`build.ps1 header orbit` renders just those).
+The header, the five app cards and the activity card in the profile README.
 
-## Animated cards
+## App cards
 
-`card.html?app=<name>&anim=1` swaps a card's screenshot for an animated stage, drawn by `anim-<name>.js`
-(Moon, Reach, Kestrel and Canopy share helpers from `anim-kit.js`). The stage
-draws any moment with `render(t)`, and `t = 0` is the finished still.
+`card.html?app=<name>` lays out one card in the loserlabs.dev frame style: the app's paper, ink and
+accent from the site, its halftone art (`src/world-<name>.png`, copied from the site's `public/art`),
+and a field of stars or dust behind it. Every card uses the same layout and margins, so change the
+copy and art positions in the `APPS` table rather than the CSS.
 
-```powershell
-node capture-anim.mjs orbit 24 $env:TEMP\orbit-frames
-python encode-anim.py $env:TEMP\orbit-frames 24 orbit.webp orbit-still.png 90 2.0
+`render.sh` renders the cards to `<name>.png` at 2400x800 with headless Chrome on macOS or Linux;
+`build.ps1` does the same on Windows with Edge, along with the header and tiles.
+
+```sh
+assets/featured/render.sh               # all five
+assets/featured/render.sh orbit canopy  # just these
 ```
 
-The first saves every frame at 2400x800; the second packs them into an animated WebP under 2 MB and
-saves the first frame as a PNG still.
+Canopy uses the dark version of its site colors, with the tree redrawn in light greens, so it sits
+with the other four on GitHub's dark page.
+
+## Header
+
+`header.html` is the header, and `make-halftone.ps1` redraws the mascot as the halftone it uses.
 
 ## Activity card
 
 `stats.html` draws the activity card (totals, streaks, languages and this year's graph) from
 `stats-data.js`, which `stats-data.mjs` writes from your GitHub account through the `gh` CLI. It keeps
 only daily counts and language totals. `stats.ps1` refreshes the data and renders `stats.webp` and
-`stats-still.png`; commit and push them to update the profile. `stats-task.ps1` does all of that,
-push included, and `stats-task.ps1 -Register` schedules it nightly on the PC it runs on.
+`stats-still.png` through `capture-anim.mjs` and `encode-anim.py`; commit and push them to update the
+profile. `stats-task.ps1` does all of that, push included, and `stats-task.ps1 -Register` schedules it
+nightly on the PC it runs on.
 
-Fonts: Geist, Geist Mono and Geist Serif by Vercel, and Comforter by Robert Leuschke,
-both under the SIL Open Font License (`src/fonts/OFL.txt`).
+Fonts: Geist, Geist Mono and Geist Serif by Vercel, under the SIL Open Font License (`src/fonts/OFL.txt`).
