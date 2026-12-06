@@ -31,9 +31,11 @@ label on black. `render.sh link-site link-email link-x link-linkedin` saves them
 
 ## Activity card
 
-`stats.html` draws the activity card in the header's style: stars on black, the total, this year,
-the best streak and best day up top, Bowie (redrawn as a halftone from the site) in the corner, and
-this year along the bottom as a grid of dithered pixel blocks, one per day, filled in by the day's count.
+`stats.html` draws the activity card in the header's style: stars on black, this calendar year's
+contributions, current streak, best streak and best day up top, Bowie (redrawn as a halftone from the site)
+in the corner, and the whole year, January to December, along the bottom as a calendar of dithered pixel
+blocks, one per day, filled in by the day's count, with month and weekday labels and a less-to-more key.
+Every number counts this calendar year only, and on January 1 the card starts over.
 It reads `stats-data.js`, which `stats-data.mjs` writes from your GitHub account through
 the `gh` CLI, keeping only daily counts and language totals.
 

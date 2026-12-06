@@ -1,7 +1,8 @@
 <!doctype html>
-<!-- The activity card for the profile README, in the header's style: stars on black, the numbers up
-     top, Bowie in the corner, and this year along the bottom as a grid of dithered pixel blocks, one per
-     day, filled in by how much happened that day.
+<!-- The activity card for the profile README, in the header's style: stars on black, this calendar
+     year's numbers up top, Bowie in the corner, and the whole year, January to December, along the
+     bottom as a grid of dithered pixel blocks, one per day, filled in by how much happened that day.
+     Every number on the card counts this calendar year only.
      Data comes from stats-data.js (written by stats-data.mjs); stats.sh or stats.ps1 renders stats.png. -->
 <html lang="en">
 <head>
@@ -44,12 +45,31 @@
     g.fillRect(Math.round(x), Math.round(y), r > 0.93 ? 1.5 : 1, r > 0.93 ? 1.5 : 1);
   }
 
+  // This calendar year, worked out from the year's weeks: S.weeks starts on the Sunday on or before
+  // January 1 (days before it are null) and runs to today.
+  const yr = Number(S.today.slice(0, 4));
+  const jan1 = Date.UTC(yr, 0, 1), dec31 = Date.UTC(yr, 11, 31);
+  const start = jan1 - new Date(jan1).getUTCDay() * 864e5;
+  const iso = (t) => new Date(t).toISOString().slice(0, 10);
+  const days = [];
+  S.weeks.forEach((wk, w) => wk.forEach((c, d) => { if (c !== null) days.push({ date: iso(start + (w * 7 + d) * 864e5), c }); }));
+  const total = days.reduce((n, x) => n + x.c, 0);
+  let best = { c: 0 }, longest = 0, run = 0;
+  for (const x of days) { if (x.c > best.c) best = x; run = x.c > 0 ? run + 1 : 0; longest = Math.max(longest, run); }
+  let current = 0;
+  for (let i = days.length - 1; i >= 0; i--) {
+    if (days[i].c > 0) current++;
+    else if (i === days.length - 1) continue;   // nothing yet today doesn't end the streak
+    else break;
+  }
+  const plural = (n, one) => `${fmt(n)} ${one}${n === 1 ? "" : "s"}`;
+
   // The numbers.
-  text(`ACTIVITY · @${S.login.toUpperCase()}`, 64, 72, `14px ${MONO}`, 0.6, "0.2em");
-  const w = text(fmt(S.total), 62, 150, `80px ${SERIF}`, 1);
-  text(`contributions since ${day(S.since, { month: "short", year: "numeric" })}`, 62 + w + 18, 150, `19px ${SANS}`, 0.62);
+  text(`ACTIVITY · ${yr} · @${S.login.toUpperCase()}`, 64, 72, `14px ${MONO}`, 0.6, "0.2em");
+  const w = text(fmt(total), 62, 150, `80px ${SERIF}`, 1);
+  text(`contributions in ${yr}`, 62 + w + 18, 150, `19px ${SANS}`, 0.62);
   let x = 64;
-  for (const [v, k] of [[fmt(S.year), "this year"], [`${S.longest.n} days`, "best streak"], [String(S.best.c), "best day"]]) {
+  for (const [v, k] of [[plural(current, "day"), "current streak"], [plural(longest, "day"), "best streak"], [fmt(best.c), "best day"]]) {
     x += text(v, x, 190, `19px ${SANS}`, 0.95) + 8;
     x += text(k, x, 190, `19px ${SANS}`, 0.5) + 30;
   }
@@ -60,12 +80,14 @@
     g.drawImage(bowie, 1136 - bw, 50, bw, bh);
   }
 
-  // This year along the bottom: one block per day, one column per week, Sunday at the top. Each block
-  // is a 4x4 patch of pixels filled in by an ordered dither, so a bigger day lights more of its patch.
+  // The whole year along the bottom, like a contribution calendar: one block per day, one column per
+  // week, Sunday at the top, every month labelled. Each block is a 4x4 patch of pixels filled in by an
+  // ordered dither, so a bigger day lights more of its patch. Days still to come are faint.
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  const COLS = 53, X0 = 66, X1 = 1126, Y0 = 244, ROW = 18, PX = 3;
+  const COLS = Math.floor((dec31 - start) / (7 * 864e5)) + 1;
+  const X0 = 104, X1 = 1126, Y0 = 244, ROW = 18, PX = 3;
   const pitch = (X1 - X0) / (COLS - 1);
-  const counts = S.weeks.flat().filter((c) => c > 0).sort((a, b) => a - b);
+  const counts = days.map((x) => x.c).filter((c) => c > 0).sort((a, b) => a - b);
   const cap = counts[Math.floor(counts.length * 0.95)] || 1;
   const level = (c) => Math.min(1, Math.log1p(c) / Math.log1p(cap));
   const block = (bx, by, fill, a) => {
@@ -73,20 +95,36 @@
     g.fillStyle = ink(a);
     for (let i = 0; i < 16; i++) if (BAYER[i] < on) g.fillRect(bx + (i % 4) * PX, by + Math.floor(i / 4) * PX, PX - 0.6, PX - 0.6);
   };
+  const lit = (c) => { const k = level(c); return [0.25 + 0.75 * k, 0.55 + 0.45 * k]; };
   let last = null;
   for (let wk = 0; wk < COLS; wk++) for (let d = 0; d < 7; d++) {
-    const c = S.weeks[wk]?.[d], bx = Math.round(X0 + wk * pitch), by = Y0 + d * ROW;
-    if (c === null) continue;
-    if (c === undefined) { block(bx, by, 1 / 16, 0.16); continue; }   // still to come
+    const t = start + (wk * 7 + d) * 864e5, bx = Math.round(X0 + wk * pitch), by = Y0 + d * ROW;
+    if (t < jan1 || t > dec31) continue;
+    const c = S.weeks[wk]?.[d];
+    if (c === undefined || c === null) { block(bx, by, 1 / 16, 0.16); continue; }   // still to come
     last = { x: bx, y: by };
     if (!c) { block(bx, by, 2 / 16, 0.3); continue; }
-    const k = level(c);
-    block(bx, by, 0.25 + 0.75 * k, 0.55 + 0.45 * k);
+    block(bx, by, ...lit(c));
   }
   // Today: a square bracket around its block.
-  g.strokeStyle = ink(0.85); g.lineWidth = 1;
-  g.strokeRect(last.x - 4.5, last.y - 4.5, 4 * PX + 8, 4 * PX + 8);
-  for (const m of S.months) text(m.label.toUpperCase(), Math.round(X0 + m.week * pitch), Y0 - 16, `12px ${MONO}`, 0.4, "0.14em");
+  if (last) { g.strokeStyle = ink(0.85); g.lineWidth = 1; g.strokeRect(last.x - 4.5, last.y - 4.5, 4 * PX + 8, 4 * PX + 8); }
+  // Months across the top of the grid, weekdays down its side.
+  for (let m = 0; m < 12; m++) {
+    const wk = Math.floor((Date.UTC(yr, m, 1) - start) / (7 * 864e5));
+    text(new Date(Date.UTC(yr, m, 1)).toLocaleString("en-US", { month: "short", timeZone: "UTC" }).toUpperCase(), Math.round(X0 + wk * pitch), Y0 - 16, `12px ${MONO}`, 0.4, "0.14em");
+  }
+  for (const [d, label] of [[1, "MON"], [3, "WED"], [5, "FRI"]]) text(label, 64, Y0 + d * ROW + 11, `12px ${MONO}`, 0.4, "0.14em");
+  // Less to more, on the right of the numbers row.
+  const legend = [[2 / 16, 0.3], lit(cap * 0.05), lit(cap * 0.3), lit(cap)];
+  g.font = `12px ${MONO}`; g.letterSpacing = "0.14em";
+  const moreW = g.measureText("MORE").width; g.letterSpacing = "0px";
+  let lx = 1126 - moreW;
+  text("MORE", lx, 190, `12px ${MONO}`, 0.4, "0.14em");
+  lx -= 10 + legend.length * 18;
+  legend.forEach(([f, a], i) => block(lx + i * 18, 179, f, a));
+  g.font = `12px ${MONO}`; g.letterSpacing = "0.14em";
+  const lessW = g.measureText("LESS").width; g.letterSpacing = "0px";
+  text("LESS", lx - 10 - lessW, 190, `12px ${MONO}`, 0.4, "0.14em");
   document.body.dataset.ready = "1";
 })();
 </script>
