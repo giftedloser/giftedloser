@@ -23,6 +23,6 @@
 
 <br />
 
-<picture><source srcset="assets/featured/stats.webp" type="image/webp" /><img src="assets/featured/stats-still.png" width="100%" alt="GitHub activity: contributions, current and longest streak, best day, languages, and this year's contribution graph." /></picture>
+<img src="assets/featured/stats.png" width="100%" alt="GitHub activity: total contributions, current and longest streak, best day, languages across the five apps, and this year's contributions." />
 
 <p align="center"><sub>© 2026 Loser Labs LLC</sub></p>

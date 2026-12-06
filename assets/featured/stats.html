@@ -1,7 +1,9 @@
 <!doctype html>
-<!-- The activity card for the profile README: contributions, streaks, languages
-     and this year's graph, from stats-data.js (written by stats-data.mjs).
-     stats.ps1 refreshes the data and renders stats.webp and stats-still.png. -->
+<!-- The activity card for the profile README, built on the app cards' layout: the same left column
+     (kicker, tile and serif number, headline, subline, chips), and where the art goes, this year as a
+     halftone ridge in the style of the loserlabs.dev horizon. Each week is a column of dots as tall as
+     that week's contributions, a sun hangs over this week, and Bowie stands on today.
+     Data comes from stats-data.js (written by stats-data.mjs); stats.sh or stats.ps1 renders stats.png. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,25 +11,128 @@
 <style>
   @font-face { font-family: "Geist"; font-weight: 400; src: url(src/fonts/Geist-Regular.ttf); }
   @font-face { font-family: "Geist"; font-weight: 500; src: url(src/fonts/Geist-Medium.ttf); }
-  @font-face { font-family: "Geist"; font-weight: 600; src: url(src/fonts/Geist-SemiBold.ttf); }
   @font-face { font-family: "Geist Mono"; src: url(src/fonts/GeistMono-Regular.ttf); }
   @font-face { font-family: "Geist Serif"; src: url(src/fonts/GeistSerif-Regular.ttf); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 400px; background: transparent; overflow: hidden; }
-  :root { --lime: #b6e21f; --pink: #ff4f9a; }
-  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #09090b; border: 1px solid rgba(255,255,255,.09); }
-  .glow { position: absolute; inset: 0; background:
-      radial-gradient(520px 260px at 82% 100%, color-mix(in srgb, var(--lime) 16%, transparent), transparent 70%),
-      radial-gradient(300px 200px at 96% 6%, color-mix(in srgb, var(--pink) 14%, transparent), transparent 70%),
-      radial-gradient(420px 240px at 4% 0%, color-mix(in srgb, var(--lime) 8%, transparent), transparent 70%); }
-  .edge { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lime) 70%, transparent) 35%, color-mix(in srgb, var(--pink) 60%, transparent) 70%, transparent); }
-  #anim { position: absolute; inset: 0; width: 1200px; height: 400px; }
+  body { font-family: "Geist", sans-serif; -webkit-font-smoothing: antialiased; }
+  :root { --bg: #0A0B0D; --ink: #F2F2F0; }
+
+  /* The same card, left column and type as card.html. */
+  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: var(--bg);
+      border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+  #art { position: absolute; inset: 0; width: 1200px; height: 400px; }
+  .left { position: absolute; left: 64px; top: 56px; bottom: 56px; width: 520px; display: flex; flex-direction: column; }
+  .kicker { font: 400 14px/1 "Geist Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 70%, var(--bg)); }
+  .brand { display: flex; align-items: center; gap: 20px; margin-top: 26px; }
+  .tile { width: 72px; height: 72px; border-radius: 17px; flex: none; display: grid; place-items: center; background: #050505;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 10px 28px rgba(0,0,0,.35); }
+  .tile img { width: 56px; display: block; }
+  .name { font-family: "Geist Serif", serif; font-size: 64px; line-height: 1; color: var(--ink); letter-spacing: -.01em; }
+  .tag { white-space: nowrap; font-weight: 500; font-size: 31px; line-height: 1.2; color: var(--ink); margin-top: 28px; letter-spacing: -.015em; }
+  .sub { white-space: nowrap; font-size: 19px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 62%, var(--bg)); margin-top: 10px; }
+  .chips { margin-top: auto; display: flex; gap: 8px; }
+  .chip { white-space: nowrap; font: 400 14px/1 "Geist Mono", monospace; letter-spacing: .04em; color: color-mix(in srgb, var(--ink) 82%, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 999px; padding: 8px 13px; }
+  .chip:first-child { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 50%, transparent); background: color-mix(in srgb, var(--ink) 8%, transparent); }
 </style>
 </head>
 <body>
-<div class="card"><div class="glow"></div><div class="edge"></div><canvas id="anim"></canvas></div>
-<script src="anim-kit.js"></script>
+<div class="card">
+  <canvas id="art" width="2400" height="800"></canvas>
+  <div class="left">
+    <div class="kicker" id="kicker"></div>
+    <div class="brand"><div class="tile"><img src="src/sticker-cream.png" alt=""></div><div class="name" id="name"></div></div>
+    <div class="tag" id="tag"></div>
+    <div class="sub" id="sub"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
 <script src="stats-data.js"></script>
-<script src="anim-stats.js"></script>
+<script>
+(async () => {
+  const S = window.STATS;
+  const fmt = (n) => n.toLocaleString("en-US");
+  const day = (iso, o = { month: "short", day: "numeric" }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { ...o, timeZone: "UTC" });
+
+  document.getElementById("kicker").textContent = `Activity · @${S.login}`;
+  document.getElementById("name").textContent = fmt(S.total);
+  document.getElementById("tag").textContent = `Contributions since ${day(S.since, { month: "short", year: "numeric" })}.`;
+  const streak = S.current.n ? `${S.current.n}-day streak going` : `best streak ${S.longest.n} days`;
+  document.getElementById("sub").textContent = `${fmt(S.year)} this year, ${streak}, best day ${S.best.c}.`;
+  document.getElementById("chips").innerHTML = S.languages.map((l) => `<span class="chip">${l.name} ${Math.round(l.share * 100)}%</span>`).join("");
+
+  const bowie = new Image();
+  bowie.src = "src/bowie-halftone.png";
+  await Promise.all([document.fonts.load('12px "Geist Mono"'), bowie.decode().catch(() => {})]);
+
+  const g = document.getElementById("art").getContext("2d");
+  g.scale(2, 2);
+  const ink = (a) => `rgba(242,242,240,${a})`;
+  const dot = (x, y, r, a) => { if (r <= 0) return; g.fillStyle = ink(a); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+  let seed = 2255;
+  const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+  // Stars across the whole card, fainter behind the text, as on the app cards.
+  for (let i = 0; i < 230; i++) {
+    const x = rand() * 1200, y = rand() * 300, r = rand();
+    g.fillStyle = `rgba(236,236,240,${(0.15 + 0.6 * r * r) * (x < 560 ? 0.5 : 1)})`;
+    g.fillRect(x, y, r > 0.92 ? 1.6 : 1, r > 0.92 ? 1.6 : 1);
+  }
+
+  // The ridge: this year's weeks as a halftone landscape. Each week's total sets the height, eased
+  // into its neighbours so it reads as hills, on a lattice of dots like the site's horizon.
+  const weeks = S.weeks.map((w) => w.reduce((t, c) => t + (c ?? 0), 0));
+  const X0 = 596, X1 = 1060, GROUND = 330, STEP = 6, MAXH = 190;
+  const pitch = (X1 - X0) / (weeks.length - 1);
+  const top = [...weeks].sort((p, q) => p - q)[Math.floor(weeks.length * 0.96)] || 1;
+  const raw = weeks.map((n) => Math.min(1, Math.sqrt(n / top)));
+  const eased = raw.map((_, i) => {
+    let sum = 0, wsum = 0;
+    for (let j = -3; j <= 3; j++) { const v = raw[i + j]; if (v === undefined) continue; const w = Math.exp(-(j * j) / 1.4); sum += v * w; wsum += w; }
+    return sum / wsum;
+  });
+  const heightAt = (x) => {
+    const t = (x - X0) / pitch, i = Math.max(0, Math.min(eased.length - 2, Math.floor(t))), f = Math.min(1, Math.max(0, t - i));
+    return (eased[i] * (1 - f) + eased[i + 1] * f) * MAXH;
+  };
+
+  // A sun over this week, low behind the ridge.
+  const sx = X1 - 70, sy = 118;
+  const glow = g.createRadialGradient(sx, sy, 0, sx, sy, 110);
+  glow.addColorStop(0, "rgba(255,244,222,0.5)"); glow.addColorStop(0.2, "rgba(255,236,206,0.18)"); glow.addColorStop(1, "rgba(255,236,206,0)");
+  g.fillStyle = glow; g.fillRect(sx - 110, sy - 110, 220, 220);
+  for (let y = sy - 24; y <= sy + 24; y += 4) for (let x = sx - 24; x <= sx + 24; x += 4) {
+    const e = 1 - Math.hypot(x - sx, y - sy) / 24;
+    if (e > 0) dot(x, y, 0.4 + 1.5 * e, 0.95);
+  }
+
+  // Dots fill each column up to the ridge; bigger and brighter toward the crest, like light on the hills.
+  for (let row = 0, y = GROUND; y > GROUND - MAXH - STEP; row++, y -= STEP) {
+    for (let x = X0 + (row % 2) * (STEP / 2); x <= X1 + 24; x += STEP) {
+      // Past this week the ridge slopes down to the ground where Bowie stands.
+      const h = x <= X1 ? heightAt(x) : heightAt(X1) * (1 - (x - X1) / 24), depth = GROUND - y;
+      if (depth > h) continue;
+      const crest = 1 - (h - depth) / Math.max(h, 1);
+      dot(x, y, 0.6 + 1.5 * crest, 0.2 + 0.7 * crest);
+    }
+  }
+  // The ground: a dotted line under the whole year, and month names below it.
+  for (let x = X0 - 6; x <= 1136; x += 6) dot(x, GROUND + 10, 0.9, 0.35);
+  g.font = '12px "Geist Mono", monospace'; g.letterSpacing = "0.14em";
+  for (const m of S.months) {
+    if (/^(Jan|Apr|Jul|Oct)$/.test(m.label)) {
+      g.fillStyle = ink(0.45); g.fillText(m.label.toUpperCase(), X0 + m.week * pitch - 4, GROUND + 34);
+    }
+  }
+
+  // Bowie, standing on today.
+  if (bowie.naturalWidth) {
+    const w = 80, h = (w * bowie.naturalHeight) / bowie.naturalWidth;
+    g.drawImage(bowie, 1136 - w, GROUND + 7 - h, w, h);
+  }
+  document.body.dataset.ready = "1";
+})();
+</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Pulls the numbers for the activity card from GitHub with the signed-in gh CLI
 // and writes stats-data.js (window.STATS) for stats.html. It keeps only daily
-// contribution counts and language totals: no repository names.
+// contribution counts and the language totals of the five app repos.
 //
 //   node stats-data.mjs
 import { execFileSync } from "node:child_process";
@@ -65,23 +65,15 @@ for (let m = 0; m <= end.getUTCMonth(); m++) {
 }
 const best = all.reduce((b, [date, c]) => (c > b.c ? { date, c } : b), { c: 0 });
 
-// Languages across the repositories you own (sizes only).
+// Languages across the five app repos the profile shows (sizes only): the top three, then Other.
+const APPS = ["orbit", "moon", "reach", "kestrel", "canopy"];
+const langData = gql(`query { ${APPS.map((n, i) => `r${i}: repository(owner: "${viewer.login}", name: "${n}") {
+  languages(first: 30) { edges { size node { name } } } }`).join(" ")} }`);
 const langs = new Map();
-let after = null;
-do {
-  const data = gql(`query($after: String) { viewer { repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false) {
-    pageInfo { hasNextPage endCursor } nodes { languages(first: 10, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } } } } } }`,
-    after ? { after } : {});
-  const repos = data.viewer.repositories;
-  for (const r of repos.nodes) for (const e of r.languages.edges) {
-    const l = langs.get(e.node.name) ?? { name: e.node.name, color: e.node.color, size: 0 };
-    l.size += e.size; langs.set(e.node.name, l);
-  }
-  after = repos.pageInfo.hasNextPage ? repos.pageInfo.endCursor : null;
-} while (after);
-const langTotal = [...langs.values()].reduce((s, l) => s + l.size, 0);
-const languages = [...langs.values()].sort((a, b) => b.size - a.size).slice(0, 6)
-  .map((l) => ({ name: l.name, color: l.color, share: l.size / langTotal }));
+for (const repo of Object.values(langData)) for (const e of repo.languages.edges) langs.set(e.node.name, (langs.get(e.node.name) ?? 0) + e.size);
+const langTotal = [...langs.values()].reduce((s, n) => s + n, 0);
+const ranked = [...langs.entries()].sort((a, b) => b[1] - a[1]).map(([name, size]) => ({ name, share: size / langTotal }));
+const languages = [...ranked.slice(0, 3), { name: "Other", share: ranked.slice(3).reduce((s, l) => s + l.share, 0) }];
 
 const stats = { login: viewer.login, since: viewer.createdAt.slice(0, 10), today, total, year, current, longest, best, weeks, months, languages };
 fs.writeFileSync(path.join(here, "stats-data.js"), `// Written by stats-data.mjs on ${today}.\nwindow.STATS = ${JSON.stringify(stats)};\n`);
