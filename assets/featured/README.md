@@ -26,9 +26,9 @@ with the other four on GitHub's dark page.
 
 ## Activity card
 
-`stats.html` draws the activity card in the same style: the total, streaks and best day, the language
-split across the five app repos, and this year's contributions as halftone dots that grow with the
-day's count. It reads `stats-data.js`, which `stats-data.mjs` writes from your GitHub account through
+`stats.html` draws the activity card on the app cards' layout: the total, streak and best day, the language
+split across the five app repos, and this year as a halftone ridge in the style of the site's horizon:
+each week's total sets the height, a sun hangs over this week, and Bowie (from the site) stands on today. It reads `stats-data.js`, which `stats-data.mjs` writes from your GitHub account through
 the `gh` CLI, keeping only daily counts and language totals.
 
 `stats.sh` (macOS or Linux) or `stats.ps1` (Windows) refreshes the data and renders `stats.png`;
