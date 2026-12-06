@@ -1,6 +1,7 @@
 #!/bin/sh
-# Renders the five cards to <app>.png, and the activity card to stats.png, at 2400x800 with
-# headless Chrome on macOS or Linux.
+# Renders the five cards to <app>.png and the activity card to stats.png at 2400x800, and the
+# link buttons (link-site, link-email, link-x, link-linkedin) at 520x128, with headless Chrome
+# on macOS or Linux.
 # build.ps1 does the same on Windows with Edge. CHROME names the browser; CHROME_FLAGS adds flags.
 #   assets/featured/render.sh               all five
 #   assets/featured/render.sh orbit stats   just these
@@ -15,10 +16,11 @@ done
 [ -n "$chrome" ] || { echo "Chrome not found; set CHROME to its path." >&2; exit 1; }
 [ $# -gt 0 ] || set -- orbit moon reach kestrel canopy
 for app in "$@"; do
-  page="card.html?app=$app"
+  page="card.html?app=$app"; size=1200,400
   [ "$app" = stats ] && page="stats.html"
+  case $app in link-*) page="links.html?link=${app#link-}"; size=260,64 ;; esac
   "$chrome" ${CHROME_FLAGS:-} --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
-    --window-size=1200,400 --default-background-color=00000000 --allow-file-access-from-files \
+    --window-size=$size --default-background-color=00000000 --allow-file-access-from-files \
     --virtual-time-budget=4000 --screenshot="$PWD/$app.png" "file://$PWD/$page" >/dev/null 2>&1
   echo "$app.png  $(($(wc -c < "$app.png") / 1024)) KB"
 done

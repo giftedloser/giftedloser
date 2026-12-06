@@ -20,9 +20,13 @@ assets/featured/render.sh orbit canopy  # just these
 Canopy uses the dark version of its site colors, with the tree redrawn in light greens, so it sits
 with the other four on GitHub's dark page.
 
-## Header
+## Header and links
 
-`header.html` is the header, and `make-halftone.ps1` redraws the mascot as the halftone it uses.
+`banner.png` is the Loser Labs banner from `assets/site/banner.png` with the cards' rounded corners and
+border. `links.html?link=<name>` draws one link button (site, email, x, linkedin): a pixel icon and a
+label on black. `render.sh link-site link-email link-x link-linkedin` saves them as `link-<name>.png`.
+
+`header.html` is the older header, and `make-halftone.ps1` redraws the mascot as the halftone it uses.
 
 ## Activity card
 
