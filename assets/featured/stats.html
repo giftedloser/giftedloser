@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- The activity card for the profile README, built on the app cards' layout: the same left column
-     (kicker, Bowie in the tile, the total in serif, headline, subline, chips), and where the art goes,
-     this year as a halftone grid, January to June above July to December, each dot sized by the day.
+<!-- The activity card for the profile README, in the header's style: stars on black, the numbers up
+     top, Bowie in the corner, and this year along the bottom as a grid of dithered pixel blocks, one per
+     day, filled in by how much happened that day.
      Data comes from stats-data.js (written by stats-data.mjs); stats.sh or stats.ps1 renders stats.png. -->
 <html lang="en">
 <head>
@@ -9,101 +9,84 @@
 <title>Activity</title>
 <style>
   @font-face { font-family: "Geist"; font-weight: 400; src: url(src/fonts/Geist-Regular.ttf); }
-  @font-face { font-family: "Geist"; font-weight: 500; src: url(src/fonts/Geist-Medium.ttf); }
   @font-face { font-family: "Geist Mono"; src: url(src/fonts/GeistMono-Regular.ttf); }
   @font-face { font-family: "Geist Serif"; src: url(src/fonts/GeistSerif-Regular.ttf); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 400px; background: transparent; overflow: hidden; }
-  body { font-family: "Geist", sans-serif; -webkit-font-smoothing: antialiased; }
-  :root { --bg: #0A0B0D; --ink: #F2F2F0; }
-
-  /* The same card, left column and type as card.html. */
-  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: var(--bg);
-      border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
-  #art { position: absolute; inset: 0; width: 1200px; height: 400px; }
-  .left { position: absolute; left: 64px; top: 56px; bottom: 56px; width: 520px; display: flex; flex-direction: column; }
-  .kicker { font: 400 14px/1 "Geist Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 70%, var(--bg)); }
-  .brand { display: flex; align-items: center; gap: 20px; margin-top: 26px; }
-  .tile { width: 72px; height: 72px; border-radius: 17px; flex: none; display: grid; place-items: center; background: #050505;
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 10px 28px rgba(0,0,0,.35); }
-  .tile img { width: 62px; display: block; margin-top: 4px; }
-  .name { font-family: "Geist Serif", serif; font-size: 64px; line-height: 1; color: var(--ink); letter-spacing: -.01em; }
-  .tag { white-space: nowrap; font-weight: 500; font-size: 31px; line-height: 1.2; color: var(--ink); margin-top: 28px; letter-spacing: -.015em; }
-  .sub { white-space: nowrap; font-size: 19px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 62%, var(--bg)); margin-top: 10px; }
-  .chips { margin-top: auto; display: flex; gap: 8px; }
-  .chip { white-space: nowrap; font: 400 14px/1 "Geist Mono", monospace; letter-spacing: .04em; color: color-mix(in srgb, var(--ink) 82%, var(--bg));
-      border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 999px; padding: 8px 13px; }
-  .chip:first-child { color: var(--ink); border-color: color-mix(in srgb, var(--ink) 50%, transparent); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #050505; border: 1px solid rgba(242,242,240,.12); }
+  #c { position: absolute; inset: 0; width: 1200px; height: 400px; image-rendering: pixelated; }
 </style>
 </head>
 <body>
-<div class="card">
-  <canvas id="art" width="2400" height="800"></canvas>
-  <div class="left">
-    <div class="kicker" id="kicker"></div>
-    <div class="brand"><div class="tile"><img src="src/bowie-halftone.png" alt=""></div><div class="name" id="name"></div></div>
-    <div class="tag" id="tag"></div>
-    <div class="sub" id="sub"></div>
-    <div class="chips" id="chips"></div>
-  </div>
-</div>
+<div class="card"><canvas id="c" width="2400" height="800"></canvas></div>
 <script src="stats-data.js"></script>
 <script>
 (async () => {
   const S = window.STATS;
+  const MONO = '"Geist Mono", monospace', SANS = '"Geist", sans-serif', SERIF = '"Geist Serif", serif';
   const fmt = (n) => n.toLocaleString("en-US");
-  const day = (iso, o = { month: "short", day: "numeric" }) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { ...o, timeZone: "UTC" });
+  const day = (iso, o) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { ...o, timeZone: "UTC" });
+  const bowie = new Image();
+  bowie.src = "src/bowie-halftone.png";
+  await Promise.all([document.fonts.load(`14px ${MONO}`), document.fonts.load(`19px ${SANS}`), document.fonts.load(`80px ${SERIF}`), bowie.decode().catch(() => {})]);
 
-  document.getElementById("kicker").textContent = `Activity · @${S.login}`;
-  document.getElementById("name").textContent = fmt(S.total);
-  document.getElementById("tag").textContent = `Contributions since ${day(S.since, { month: "short", year: "numeric" })}.`;
-  document.getElementById("sub").textContent = `${fmt(S.year)} this year. Best streak ${S.longest.n} days, best day ${S.best.c}.`;
-  document.getElementById("chips").innerHTML = S.languages.map((l) => `<span class="chip">${l.name} ${Math.round(l.share * 100)}%</span>`).join("");
-
-  await document.fonts.load('12px "Geist Mono"');
-  const g = document.getElementById("art").getContext("2d");
+  const g = document.getElementById("c").getContext("2d");
   g.scale(2, 2);
   const ink = (a) => `rgba(242,242,240,${a})`;
-  const dot = (x, y, r, a) => { if (r <= 0) return; g.fillStyle = ink(a); g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+  const text = (s, x, y, font, a, spacing = "0px") => { g.font = font; g.letterSpacing = spacing; g.fillStyle = ink(a); g.fillText(s, x, y); g.letterSpacing = "0px"; return g.measureText(s).width; };
+
+  // Stars, like the header.
   let seed = 2255;
   const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-
-  // Stars across the whole card, fainter behind the text, as on the app cards.
-  for (let i = 0; i < 230; i++) {
+  for (let i = 0; i < 320; i++) {
     const x = rand() * 1200, y = rand() * 400, r = rand();
-    g.fillStyle = `rgba(236,236,240,${(0.15 + 0.6 * r * r) * (x < 560 ? 0.5 : 1)})`;
-    g.fillRect(x, y, r > 0.92 ? 1.6 : 1, r > 0.92 ? 1.6 : 1);
+    g.fillStyle = ink(0.12 + 0.6 * r * r);
+    g.fillRect(Math.round(x), Math.round(y), r > 0.93 ? 1.5 : 1, r > 0.93 ? 1.5 : 1);
   }
 
-  // The year as a halftone grid: one column per week, Sunday at the top, January to June above
-  // July to December. Dot size grows with the day's count; days still to come are the faintest dots.
-  const PITCH = 17, HALF = 26, X0 = 1136 - (HALF - 1) * PITCH, Y0 = 92, GAP = 46;
+  // The numbers.
+  text(`ACTIVITY · @${S.login.toUpperCase()}`, 64, 72, `14px ${MONO}`, 0.6, "0.2em");
+  const w = text(fmt(S.total), 62, 150, `80px ${SERIF}`, 1);
+  text(`contributions since ${day(S.since, { month: "short", year: "numeric" })}`, 62 + w + 18, 150, `19px ${SANS}`, 0.62);
+  let x = 64;
+  for (const [v, k] of [[fmt(S.year), "this year"], [`${S.longest.n} days`, "best streak"], [String(S.best.c), "best day"]]) {
+    x += text(v, x, 190, `19px ${SANS}`, 0.95) + 8;
+    x += text(k, x, 190, `19px ${SANS}`, 0.5) + 30;
+  }
+
+  // Bowie, up in the corner.
+  if (bowie.naturalWidth) {
+    const bw = 116, bh = (bw * bowie.naturalHeight) / bowie.naturalWidth;
+    g.drawImage(bowie, 1136 - bw, 50, bw, bh);
+  }
+
+  // This year along the bottom: one block per day, one column per week, Sunday at the top. Each block
+  // is a 4x4 patch of pixels filled in by an ordered dither, so a bigger day lights more of its patch.
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const COLS = 53, X0 = 66, X1 = 1126, Y0 = 244, ROW = 18, PX = 3;
+  const pitch = (X1 - X0) / (COLS - 1);
   const counts = S.weeks.flat().filter((c) => c > 0).sort((a, b) => a - b);
   const cap = counts[Math.floor(counts.length * 0.95)] || 1;
   const level = (c) => Math.min(1, Math.log1p(c) / Math.log1p(cap));
-  const streakFrom = S.weeks.flat().filter((c) => c !== null).length - S.current.n;
-  let n = 0, last = null;
-  for (let w = 0; w < 2 * HALF; w++) {  // weeks 0 to 51; the last days of December fall off
-    const band = w < HALF ? 0 : 1, col = w % HALF;
-    for (let d = 0; d < 7; d++) {
-      const x = X0 + col * PITCH, y = Y0 + band * (7 * PITCH + GAP) + d * PITCH;
-      const c = S.weeks[w]?.[d];
-      if (c === null) continue;
-      if (c === undefined) { dot(x, y, 0.9, 0.14); continue; }
-      const live = n++ >= streakFrom;
-      last = { x, y };
-      if (!c) { dot(x, y, 1.1, 0.26); continue; }
-      const k = level(c);
-      dot(x, y, 1.8 + 5.2 * k, live ? 1 : 0.32 + 0.6 * k);
-    }
+  const block = (bx, by, fill, a) => {
+    const on = Math.round(fill * 16);
+    g.fillStyle = ink(a);
+    for (let i = 0; i < 16; i++) if (BAYER[i] < on) g.fillRect(bx + (i % 4) * PX, by + Math.floor(i / 4) * PX, PX - 0.6, PX - 0.6);
+  };
+  let last = null;
+  for (let wk = 0; wk < COLS; wk++) for (let d = 0; d < 7; d++) {
+    const c = S.weeks[wk]?.[d], bx = Math.round(X0 + wk * pitch), by = Y0 + d * ROW;
+    if (c === null) continue;
+    if (c === undefined) { block(bx, by, 1 / 16, 0.16); continue; }   // still to come
+    last = { x: bx, y: by };
+    if (!c) { block(bx, by, 2 / 16, 0.3); continue; }
+    const k = level(c);
+    block(bx, by, 0.25 + 0.75 * k, 0.55 + 0.45 * k);
   }
-  g.beginPath(); g.arc(last.x, last.y, 9.5, 0, Math.PI * 2); g.strokeStyle = ink(0.75); g.lineWidth = 1.2; g.stroke();
-  g.font = '12px "Geist Mono", monospace'; g.letterSpacing = "0.14em";
-  for (const m of S.months) {
-    const band = m.week < HALF ? 0 : 1;
-    g.fillStyle = ink(0.42);
-    g.fillText(m.label.toUpperCase(), X0 + (m.week % HALF) * PITCH - 5, Y0 + band * (7 * PITCH + GAP) - 18);
-  }
+  // Today: a square bracket around its block.
+  g.strokeStyle = ink(0.85); g.lineWidth = 1;
+  g.strokeRect(last.x - 4.5, last.y - 4.5, 4 * PX + 8, 4 * PX + 8);
+  for (const m of S.months) text(m.label.toUpperCase(), Math.round(X0 + m.week * pitch), Y0 - 16, `12px ${MONO}`, 0.4, "0.14em");
   document.body.dataset.ready = "1";
 })();
 </script>
