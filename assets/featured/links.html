@@ -1,12 +1,12 @@
 <!doctype html>
-<!-- One link button for the profile README, in the header's style: a pixel icon and a label on black
-     with a few stars. links.html?link=site renders the loserlabs.dev button; render.sh saves link-<name>.png. -->
+<!-- One link button for the profile README, in the banner's style: a pixel icon and a bold label in
+     cream, each with the banner lettering's dithered drop shadow, on black with a few stars. links.html?link=site renders the loserlabs.dev button; render.sh saves link-<name>.png. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Link</title>
 <style>
-  @font-face { font-family: "Geist Mono"; src: url(src/fonts/GeistMono-Regular.ttf); }
+  @font-face { font-family: "Geist"; font-weight: 600; src: url(src/fonts/Geist-SemiBold.ttf); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 260px; height: 64px; background: transparent; overflow: hidden; }
   .btn { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; background: #050505; border: 1px solid rgba(242,242,240,.16); }
@@ -31,24 +31,43 @@ const LINKS = {
 };
 (async () => {
   const link = LINKS[new URLSearchParams(location.search).get("link") || "site"];
-  await document.fonts.load('15px "Geist Mono"');
+  await document.fonts.load('600 17px "Geist"');
+  const W = 260, H = 64, DPR = 2;
   const g = document.getElementById("c").getContext("2d");
-  g.scale(2, 2);
   const ink = (a) => `rgba(242,242,240,${a})`;
+
+  // A few stars.
   let seed = [...link.label].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
   const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-  for (let i = 0; i < 26; i++) { const r = rand(); g.fillStyle = ink(0.1 + 0.45 * r * r); g.fillRect(Math.round(rand() * 260), Math.round(rand() * 64), 1, 1); }
+  g.save(); g.scale(DPR, DPR);
+  for (let i = 0; i < 26; i++) { const r = rand(); g.fillStyle = ink(0.1 + 0.45 * r * r); g.fillRect(Math.round(rand() * W), Math.round(rand() * H), 1, 1); }
+  g.restore();
 
-  const P = 3, rows = ICONS[link.icon], ix = 22, iy = 32 - (rows.length * P) / 2;
-  g.fillStyle = ink(0.95);
-  rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === "#") g.fillRect(ix + x * P, iy + y * P, P - 0.5, P - 0.5); }));
+  // Draw the icon and label once into a mask, so the face and its shadow share one shape.
+  const P = 3.5, rows = ICONS[link.icon], label = link.label.toUpperCase();
+  const m = document.createElement("canvas"); m.width = W * DPR; m.height = H * DPR;
+  const mg = m.getContext("2d"); mg.scale(DPR, DPR);
+  mg.font = '600 17px "Geist", sans-serif'; mg.letterSpacing = "0.06em"; mg.textBaseline = "middle";
+  const iw = 9 * P, gap = 14, total = iw + gap + mg.measureText(label).width;
+  const ix = Math.round((W - total) / 2), iy = Math.round(H / 2 - (rows.length * P) / 2) - 1;
+  mg.fillStyle = "#000";
+  rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === "#") mg.fillRect(ix + x * P, iy + y * P, P, P); }));
+  mg.fillText(label, ix + iw + gap, H / 2);
 
-  g.font = '15px "Geist Mono", monospace'; g.letterSpacing = "0.12em"; g.textBaseline = "middle";
-  const label = link.label.toUpperCase(), lx = ix + 9 * P + 16;
-  g.fillStyle = ink(0.92); g.fillText(label, lx, 33);
-  // Center the icon and label as a group.
-  const total = lx + g.measureText(label).width - ix, shift = Math.round((260 - total) / 2 - ix);
-  if (shift > 0) { const img = g.getImageData(0, 0, 520, 128); g.clearRect(0, 0, 260, 64); g.putImageData(img, shift * 2, 0); }
+  // The shadow: the shape, offset down and right, showing only through a 1px checkerboard.
+  const sh = document.createElement("canvas"); sh.width = m.width; sh.height = m.height;
+  const sg = sh.getContext("2d");
+  sg.fillStyle = ink(0.75);
+  for (let y = 0; y < sh.height; y += 2) for (let x = (y / 2) % 2 ? 2 : 0; x < sh.width; x += 4) sg.fillRect(x, y, 2, 2);
+  sg.globalCompositeOperation = "destination-in"; sg.drawImage(m, 0, 0);
+  g.drawImage(sh, 2.5 * DPR, 2.5 * DPR);
+
+  // The face, in cream.
+  const face = document.createElement("canvas"); face.width = m.width; face.height = m.height;
+  const fg = face.getContext("2d");
+  fg.fillStyle = ink(1); fg.fillRect(0, 0, face.width, face.height);
+  fg.globalCompositeOperation = "destination-in"; fg.drawImage(m, 0, 0);
+  g.drawImage(face, 0, 0);
   document.body.dataset.ready = "1";
 })();
 </script>
