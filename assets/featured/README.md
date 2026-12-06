@@ -22,8 +22,9 @@ with the other four on GitHub's dark page.
 
 ## Header and links
 
-`banner.png` is the Loser Labs banner from `assets/site/banner.png` with the cards' rounded corners and
-border. `links.html?link=<name>` draws one link button (site, email, x, linkedin): a pixel icon and a
+`banner.png` is the Loser Labs banner, animated: an animated PNG of the site's LO SER LABS mark, rendered
+with the site's own code, each letter bobbing on its own slow sine over twinkling stars, in the cards'
+rounded corners and border. It loops every 6 seconds. `assets/site/banner.png` is the old still version. `links.html?link=<name>` draws one link button (site, email, x, linkedin): a pixel icon and a
 label on black. `render.sh link-site link-email link-x link-linkedin` saves them as `link-<name>.png`.
 
 `header.html` is the older header, and `make-halftone.ps1` redraws the mascot as the halftone it uses.

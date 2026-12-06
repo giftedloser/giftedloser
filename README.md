@@ -5,7 +5,7 @@
 <p align="center">
 <a href="https://loserlabs.dev"><img src="assets/featured/link-site.png" height="48" alt="loserlabs.dev" /></a>
 <a href="mailto:marshall@loserlabs.dev"><img src="assets/featured/link-email.png" height="48" alt="Email" /></a>
-<a href="https://x.com/prodbymongo"><img src="assets/featured/link-x.png" height="48" alt="X" /></a>
+<a href="https://x.com/marshjarv"><img src="assets/featured/link-x.png" height="48" alt="X" /></a>
 <a href="https://linkedin.com/in/marshalljarvis"><img src="assets/featured/link-linkedin.png" height="48" alt="LinkedIn" /></a>
 </p>
 
