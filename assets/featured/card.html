@@ -1,6 +1,7 @@
 <!doctype html>
-<!-- One featured-work card for the profile README. card.html?app=orbit renders
-     Orbit's; build.ps1 renders all six to PNG at 2400x800. -->
+<!-- One featured-work card for the profile README, in the loserlabs.dev frame style:
+     each app's own paper, ink and accent, with its halftone art from the site.
+     card.html?app=orbit renders Orbit's; render.sh or build.ps1 saves each as a 2400x800 PNG. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,131 +12,127 @@
   @font-face { font-family: "Geist"; font-weight: 600; src: url(src/fonts/Geist-SemiBold.ttf); }
   @font-face { font-family: "Geist Mono"; src: url(src/fonts/GeistMono-Regular.ttf); }
   @font-face { font-family: "Geist Serif"; src: url(src/fonts/GeistSerif-Regular.ttf); }
-  @font-face { font-family: "Comforter"; src: url(src/fonts/Comforter-Regular.ttf); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 400px; background: transparent; overflow: hidden; }
   body { font-family: "Geist", sans-serif; -webkit-font-smoothing: antialiased; }
 
-  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: #09090b; border: 1px solid rgba(255,255,255,.09); }
-  .glow { position: absolute; inset: 0; background:
-      radial-gradient(520px 340px at 80% 56%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-      radial-gradient(380px 240px at 6% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
-  /* A halftone dot field, like the apps' dithered backdrops, fading in from the right. */
-  .dots { position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--accent) 55%, transparent) 1.1px, transparent 1.4px);
-      background-size: 12px 12px; -webkit-mask-image: radial-gradient(560px 380px at 82% 55%, #000 10%, transparent 72%); opacity: .5; }
-  .edge { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent) 40%, transparent 85%); }
+  /* One inset for every card: text and art both keep 64px from the edges. */
+  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: var(--bg);
+      border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+  #field { position: absolute; inset: 0; width: 1200px; height: 400px; }
+  .stage { position: absolute; left: 520px; top: 0; right: 0; bottom: 0; overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 120px); }
+  .art { position: absolute; display: block; }
 
-  .left { position: absolute; left: 56px; top: 50px; bottom: 46px; width: 520px; display: flex; flex-direction: column; }
-  .kicker { font: 400 12.5px/1 "Geist Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
-  .brand { display: flex; align-items: center; gap: 18px; height: 76px; }
-  .brand .icon { width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); }
-  .brand .icon.round { border-radius: 50%; }
-  .brand .icon.bare { box-shadow: none; width: 76px; height: auto; border-radius: 0; }
-  .brand .word { height: 50px; }
-  .brand .lockup { height: 54px; }
-  .brand .script { font-family: "Comforter", cursive; font-size: 60px; line-height: 1; color: #f4f4f5; margin-top: -6px; }
-  .brand .serif { font-family: "Geist Serif", serif; font-size: 58px; line-height: 1; color: #f4f4f5; letter-spacing: -.01em; }
-  .tag { font-weight: 500; font-size: 25px; line-height: 1.28; color: #f4f4f5; margin-top: 26px; max-width: 480px; letter-spacing: -.01em; }
-  .sub { font-size: 15.5px; line-height: 1.5; color: #a1a1aa; margin-top: 10px; max-width: 470px; }
-  .chips { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { font: 400 12px/1 "Geist Mono", monospace; letter-spacing: .04em; color: #d4d4d8; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 7px 11px; background: rgba(255,255,255,.03); }
-  .chip:first-child { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-
-  .stage { position: absolute; left: 610px; top: 0; right: 0; bottom: 0; perspective: 1500px; }
-  .shot { position: absolute; border-radius: 12px; box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.10), 0 0 80px color-mix(in srgb, var(--accent) 22%, transparent);
-      transform: rotateY(-16deg) rotateX(7deg) rotateZ(1.5deg); transform-origin: left center; }
-  .wide { left: 30px; top: 58px; width: 700px; }
-  .tall { top: 34px; height: 420px; }
-  #anim { position: absolute; left: 0; top: 0; width: 590px; height: 400px; }
-  .panel { background: #f7f7f5; padding: 16px; filter: brightness(.82) saturate(1.05); }
+  .left { position: absolute; left: 64px; top: 56px; bottom: 56px; width: 520px; display: flex; flex-direction: column; }
+  .kicker { font: 400 14px/1 "Geist Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  .brand { display: flex; align-items: center; gap: 20px; margin-top: 26px; }
+  .tile { width: 72px; height: 72px; border-radius: 17px; overflow: hidden; flex: none;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 10px 28px rgba(0,0,0,.35); }
+  .tile img, .tile svg { width: 100%; height: 100%; display: block; }
+  .name { font-family: "Geist Serif", serif; font-size: 64px; line-height: 1; color: var(--ink); letter-spacing: -.01em; }
+  .tag { white-space: nowrap; font-weight: 500; font-size: 31px; line-height: 1.2; color: var(--ink); margin-top: 28px; letter-spacing: -.015em; }
+  .sub { white-space: nowrap; font-size: 19px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 62%, var(--bg)); margin-top: 10px; max-width: 500px; }
+  .chips { margin-top: auto; display: flex; gap: 8px; }
+  .chip { white-space: nowrap; font: 400 14px/1 "Geist Mono", monospace; letter-spacing: .04em; color: color-mix(in srgb, var(--ink) 82%, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 999px; padding: 8px 13px; }
+  .chip:first-child { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent); }
 </style>
 </head>
 <body>
 <div class="card" id="card">
-  <div class="glow"></div><div class="dots"></div><div class="edge"></div>
+  <canvas id="field" width="2400" height="800"></canvas>
+  <div class="stage" id="stage"></div>
   <div class="left">
     <div class="kicker" id="kicker"></div>
-    <div class="brand" id="brand"></div>
+    <div class="brand"><div class="tile" id="tile"></div><div class="name" id="name"></div></div>
     <div class="tag" id="tag"></div>
     <div class="sub" id="sub"></div>
     <div class="chips" id="chips"></div>
   </div>
-  <div class="stage" id="stage"></div>
 </div>
 <script>
+// Colors and art come from loserlabs.dev (src/data/apps.ts): each app's frame paper, ink and accent,
+// and its world art. Art positions are in px inside the stage, which starts 520px from the left.
+const KESTREL_MARK = '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1A0B09"/>' +
+  '<g transform="translate(6 2) scale(1.05)"><polygon points="24,12 86,50 55,68" fill="#EA3012"/><polygon points="24,24 49,72 24,88" fill="#F6ECEA"/></g></svg>';
 const APPS = {
   orbit: {
-    accent: "#f26b2a", kicker: "Univrs &middot; Terminal",
-    brand: '<img class="icon" src="src/orbit-icon.png"><img class="word" src="src/orbit-wordmark.png">',
-    tag: "A fast, local-first terminal for Windows and macOS.",
-    sub: "GPU-rendered, on a terminal engine of its own. No accounts, no telemetry.",
+    bg: "#0A0B0D", ink: "#ECEAE6", accent: "#EC7A3A", field: "stars",
+    kicker: "Univrs &middot; Terminal", name: "Orbit", tile: '<img src="src/orbit-icon.png">',
+    tag: "A terminal on an engine of its own.",
+    sub: "GPU-rendered, written in Rust. No accounts, no telemetry.",
     chips: ["Rust", "GPUI", "Windows", "macOS"],
-    stage: '<img class="shot wide" src="src/orbit-shot.jpg">',
-    anim: "anim-orbit.js",
+    art: { src: "src/world-orbit.png", left: 70, top: -6, width: 590 },
   },
   moon: {
-    accent: "#8fd9bf", kicker: "Univrs &middot; Editor",
-    brand: '<img class="icon" src="src/moon-icon.png"><img class="word" src="src/moon-wordmark.png">',
-    tag: "A plain-text editor with Markdown and HTML previews.",
-    sub: "Code and rendered views side by side, scrolling together.",
+    bg: "#0B0C0E", ink: "#ECEFEE", accent: "#A9C7C0", field: "stars",
+    kicker: "Univrs &middot; Editor", name: "Moon", tile: '<img src="src/moon-icon.png">',
+    tag: "Markdown and HTML, rendered.",
+    sub: "Code and page side by side, scrolling together.",
     chips: ["Rust", "GPUI", "Windows", "macOS"],
-    stage: '<img class="shot wide" src="src/moon-shot.jpg">',
-    anim: "anim-moon.js",
+    art: { src: "src/world-moon.png", left: 230, top: 13, width: 480 },
   },
   reach: {
-    accent: "#a9b8ff", kicker: "Univrs &middot; Remote Desktop",
-    brand: '<img class="icon" src="src/reach-icon.png"><img class="word" src="src/reach-wordmark.png">',
-    tag: "A Remote Desktop dock for Windows.",
-    sub: "A slim rail on the edge of the screen that opens into your desktops and RemoteApps.",
+    bg: "#0A0B12", ink: "#ECEDF7", accent: "#A9B8FF", field: "stars",
+    kicker: "Univrs &middot; Remote Desktop", name: "Reach", tile: '<img src="src/reach-icon.png">',
+    tag: "A dock for Remote Desktop.",
+    sub: "A slim rail on the edge of Windows for every desktop.",
     chips: ["Rust", "GPUI", "Windows"],
-    stage: '<img class="shot" style="left:40px;top:26px;height:470px" src="src/reach-rail.jpg"><img class="shot" style="left:150px;top:26px;height:560px" src="src/reach-panel.jpg">',
-    anim: "anim-reach.js",
+    art: { src: "src/world-reach.png", left: 160, top: -20, width: 680 },
   },
   kestrel: {
-    accent: "#ec3013", kicker: "Digital signage",
-    brand: '<img class="lockup" src="src/kestrel-lockup.svg">',
-    tag: "Every screen, one place.",
-    sub: "Menus and info boards on every TV, run from one PC. No cloud, no monthly fee.",
-    chips: ["Rust", "Tauri", "React", "Android"],
-    stage: '<img class="shot wide" src="src/kestrel-shot.jpg">',
-    anim: "anim-kestrel.js",
+    bg: "#1A0B09", ink: "#F6ECEA", accent: "#EA3012", field: "dust",
+    kicker: "Tools &middot; Signage", name: "Kestrel", tile: KESTREL_MARK,
+    tag: "Signage on your own hardware.",
+    sub: "Every screen, run from one PC. No monthly fee.",
+    chips: ["Rust", "TypeScript", "Tauri", "Windows", "Android", "Raspberry Pi"],
+    art: { src: "src/world-kestrel.png", left: -40, top: -110, width: 760 },
   },
+  // Canopy on night paper, with the site's dark Canopy theme and the tree redrawn light,
+  // so it sits with the other four on GitHub's dark page.
   canopy: {
-    accent: "#5cc46a", kicker: "Active Directory",
-    brand: '<img class="icon round" src="src/canopy-icon.png"><span class="script">Canopy</span>',
-    tag: "Active Directory administration without MMC sprawl.",
-    sub: "Users, computers, groups and audit reports in one Windows app.",
-    chips: ["Tauri", "React", "Rust", "MIT"],
-    stage: '<img class="shot wide" src="src/canopy-shot.jpg">',
-    anim: "anim-canopy.js",
-  },
-  skills: {
-    accent: "#b6e21f", kicker: "GiftedLoser's Codex skills",
-    brand: '<img class="icon bare" src="src/mascot.png"><span class="serif">Skills</span>',
-    tag: "Skills for project setup, audits, and repository polish.",
-    sub: "Ten focused Codex skills in three packs. Install one, or all of them.",
-    chips: ["Codex", "Python", "PowerShell"],
-    stage: '<div class="shot wide panel" style="top:70px;width:640px"><img src="src/skills-lifecycle.svg" style="width:100%;display:block"></div>',
+    bg: "#0A0D0C", ink: "#ECEFED", accent: "#2FB87A", field: "stars",
+    kicker: "Tools &middot; Active Directory", name: "Canopy", tile: '<img src="src/canopy-tile.png">',
+    tag: "Active Directory for help desks.",
+    sub: "Users, devices, groups and reports in one app.",
+    chips: ["TypeScript", "Rust", "Tauri", "Windows"],
+    art: { src: "src/world-canopy.png", left: 220, top: 52, width: 470 },
   },
 };
-const params = new URLSearchParams(location.search);
-const app = APPS[params.get("app") || "orbit"];
-// card.html?app=orbit&anim=1 swaps the screenshot for the app's animated stage.
-const animated = params.has("anim") && app.anim;
-document.getElementById("card").style.setProperty("--accent", app.accent);
+const app = APPS[new URLSearchParams(location.search).get("app") || "orbit"];
+const card = document.getElementById("card");
+for (const k of ["bg", "ink", "accent"]) card.style.setProperty(`--${k}`, app[k]);
 document.getElementById("kicker").innerHTML = app.kicker;
-document.getElementById("brand").innerHTML = app.brand;
+document.getElementById("name").textContent = app.name;
+document.getElementById("tile").innerHTML = app.tile;
 document.getElementById("tag").textContent = app.tag;
 document.getElementById("sub").textContent = app.sub;
 document.getElementById("chips").innerHTML = app.chips.map((c) => `<span class="chip">${c}</span>`).join("");
-document.getElementById("stage").innerHTML = animated ? '<canvas id="anim"></canvas>' : app.stage;
-// The shared kit first, then the app's stage.
-if (animated) {
-  const kit = document.createElement("script");
-  kit.src = "anim-kit.js";
-  kit.onload = () => { const s = document.createElement("script"); s.src = app.anim; document.body.appendChild(s); };
-  document.body.appendChild(kit);
+const a = app.art;
+document.getElementById("stage").innerHTML = `<img class="art" src="${a.src}" style="left:${a.left}px;top:${a.top}px;width:${a.width}px">`;
+
+// The site's backdrop: stars on night paper, dust in warm light.
+// Seeded, so every render of a card is the same.
+let seed = [...app.name].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+const ctx = document.getElementById("field").getContext("2d");
+ctx.scale(2, 2);
+const count = { stars: 170, dust: 110 }[app.field];
+for (let i = 0; i < count; i++) {
+  const x = 380 + rand() * 820, y = rand() * 400, r = rand();
+  const fade = Math.min(1, (x - 380) / 300);
+  if (app.field === "stars") {
+    ctx.fillStyle = `rgba(236,236,240,${(0.15 + 0.6 * r * r) * fade})`;
+    ctx.fillRect(x, y, r > 0.92 ? 1.6 : 1, r > 0.92 ? 1.6 : 1);
+  } else if (app.field === "dust") {
+    ctx.fillStyle = `rgba(234,48,18,${(0.12 + 0.45 * r) * fade})`;
+    ctx.beginPath(); ctx.arc(x, y, 0.6 + r * 1.1, 0, 7); ctx.fill();
+  }
 }
+Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))])
+  .then(() => { document.body.dataset.ready = "1"; });
 </script>
 </body>
 </html>

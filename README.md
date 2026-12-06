@@ -11,20 +11,15 @@
 
 <br />
 
-<a href="https://github.com/giftedloser/orbit"><picture><source srcset="assets/featured/orbit.webp" type="image/webp" /><img src="assets/featured/orbit-still.png" width="100%" alt="Orbit: a fast, local-first terminal for Windows and macOS. Rust, GPUI." /></picture></a>
-<p align="center"><sub>I wanted a terminal with every feature I use, a few I'd never seen in one, and a look that's mine.</sub></p>
+<a href="https://github.com/giftedloser/orbit"><img src="assets/featured/orbit.png" width="100%" alt="Orbit: a terminal on an engine of its own. Rust, GPUI, Windows, macOS." /></a>
 
-<a href="https://github.com/giftedloser/moon"><picture><source srcset="assets/featured/moon.webp" type="image/webp" /><img src="assets/featured/moon-still.png" width="100%" alt="Moon: a plain-text editor with Markdown and HTML previews. Rust, GPUI." /></picture></a>
-<p align="center"><sub>I wanted Markdown and HTML rendering inside my editor, without bouncing out to a browser to see what I'd written.</sub></p>
+<a href="https://github.com/giftedloser/moon"><img src="assets/featured/moon.png" width="100%" alt="Moon: Markdown and HTML, rendered. Rust, GPUI, Windows, macOS." /></a>
 
-<a href="https://github.com/giftedloser/reach"><picture><source srcset="assets/featured/reach.webp" type="image/webp" /><img src="assets/featured/reach-still.png" width="100%" alt="Reach: a Remote Desktop dock for Windows. Rust, GPUI." /></picture></a>
-<p align="center"><sub>Microsoft retired its Remote Desktop app and its RD feed support, and the Windows App that replaced it still doesn't support them. So I built the client I needed.</sub></p>
+<a href="https://github.com/giftedloser/reach"><img src="assets/featured/reach.png" width="100%" alt="Reach: a dock for Remote Desktop on Windows. Rust, GPUI." /></a>
 
-<a href="https://github.com/giftedloser/kestrel"><picture><source srcset="assets/featured/kestrel.webp" type="image/webp" /><img src="assets/featured/kestrel-still.png" width="100%" alt="Kestrel: digital signage for menu and info screens, with no cloud and no monthly fee. Rust, Tauri, React." /></picture></a>
-<p align="center"><sub>Every signage tool I tried felt dated and locked down. I wanted one that was modern, easy to run, open to modding, and mine.</sub></p>
+<a href="https://github.com/giftedloser/kestrel"><img src="assets/featured/kestrel.png" width="100%" alt="Kestrel: signage on your own hardware. Rust, TypeScript, Tauri. Windows, Android, Raspberry Pi." /></a>
 
-<a href="https://github.com/giftedloser/canopy"><picture><source srcset="assets/featured/canopy.webp" type="image/webp" /><img src="assets/featured/canopy-still.png" width="100%" alt="Canopy: Active Directory administration without MMC sprawl. Tauri, React, Rust." /></picture></a>
-<p align="center"><sub>Help desk work in AD means bouncing between dated consoles for basic tasks. I wanted one fast tool with real quality-of-life features, led by fuzzy search across the whole directory.</sub></p>
+<a href="https://github.com/giftedloser/canopy"><img src="assets/featured/canopy.png" width="100%" alt="Canopy: Active Directory for help desks. TypeScript, Rust, Tauri, Windows." /></a>
 
 <br />
 

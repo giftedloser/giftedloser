@@ -14,7 +14,7 @@ if (-not $edge) { throw "Microsoft Edge was not found." }
 $url = { param($file) "file:///" + ((Join-Path $here $file) -replace "\\", "/" -replace " ", "%20") }
 
 $shots = @(@{ Name = "header"; Url = (& $url "header.html"); Size = "1200,440" }) +
-    @("orbit", "moon", "reach", "kestrel", "canopy", "skills" | ForEach-Object { @{ Name = $_; Url = (& $url "card.html") + "?app=$_"; Size = "1200,400" } }) +
+    @("orbit", "moon", "reach", "kestrel", "canopy" | ForEach-Object { @{ Name = $_; Url = (& $url "card.html") + "?app=$_"; Size = "1200,400" } }) +
     @("site", "freelance", "hello" | ForEach-Object { @{ Name = "tile-$_"; Url = (& $url "tile.html") + "?tile=$_"; Size = "760,264"; Scale = 1 } })
 if ($Only) { $shots = $shots | Where-Object { $Only -contains $_.Name } }
 

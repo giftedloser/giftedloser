@@ -1,0 +1,21 @@
+#!/bin/sh
+# Renders the five cards to <app>.png at 2400x800 with headless Chrome, on macOS or Linux.
+# build.ps1 does the same on Windows with Edge. CHROME names the browser; CHROME_FLAGS adds flags.
+#   assets/featured/render.sh               all five
+#   assets/featured/render.sh orbit canopy  just these
+set -eu
+cd "$(dirname "$0")"
+chrome=${CHROME:-}
+for c in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" google-chrome chromium chromium-browser; do
+  [ -n "$chrome" ] && break
+  command -v "$c" >/dev/null 2>&1 && chrome=$c
+  [ -x "$c" ] && chrome=$c
+done
+[ -n "$chrome" ] || { echo "Chrome not found; set CHROME to its path." >&2; exit 1; }
+[ $# -gt 0 ] || set -- orbit moon reach kestrel canopy
+for app in "$@"; do
+  "$chrome" ${CHROME_FLAGS:-} --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+    --window-size=1200,400 --default-background-color=00000000 --allow-file-access-from-files \
+    --virtual-time-budget=4000 --screenshot="$PWD/$app.png" "file://$PWD/card.html?app=$app" >/dev/null 2>&1
+  echo "$app.png  $(($(wc -c < "$app.png") / 1024)) KB"
+done
