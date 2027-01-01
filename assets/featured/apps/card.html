@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- One app card, card.html?orbit and so on: the app's piece from its page on loserlabs.dev, and a strip that says what it is. -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-stretch: 75% 100%; src: url(../src/fonts/InstrumentSans.woff2); }
+  * { margin: 0; }
+  body { width: 1200px; height: 400px; background: transparent; font-family: "Instrument Sans"; }
+  main { position: relative; height: 400px; overflow: hidden; border-radius: 22px; background: var(--ink); color: var(--paper); }
+  img { display: block; width: 1200px; height: 318px; }
+  p { display: flex; justify-content: space-between; align-items: center; height: 82px; padding: 0 40px; font-size: 33px; font-weight: 700; letter-spacing: -.01em; }
+  span { font-size: 28px; font-weight: 500; letter-spacing: 0; }
+</style>
+<main><img alt=""><p><b></b><span></span></p></main>
+<script>
+  const APPS = {
+    orbit: ['A terminal, on an engine I wrote from scratch.', 'Windows, macOS', '#F4611A', '#260A02', '#FF9A62'],
+    moon: ['An editor that shows you the page while you write it.', 'Windows, macOS', '#A8EBD5', '#04261D'],
+    reach: ['Every remote desktop you have, one key away.', 'Windows', '#BCC4FF', '#120E45'],
+    clipse: ['Screenshots and recordings that stay on your PC.', 'Windows, not out yet', '#FFC81F', '#2B1900'],
+    parsec: ['Read, edit and sign PDFs.', 'Windows, not out yet', '#FFD3DA', '#4A0516'],
+  }
+  const app = location.search.slice(1), [line, runs, paper, ink, text] = APPS[app], $ = (q) => document.querySelector(q)
+  $('main').style.cssText = `--paper:${text ?? paper};--ink:${ink}`; $('b').textContent = line; $('span').textContent = runs; $('img').src = `art-${app}.webp`
+</script>

@@ -11,10 +11,11 @@
 
 <br />
 
-<a href="https://loserlabs.dev"><img src="assets/featured/univrs.png" width="100%" alt="The Univrs apps: Orbit, a terminal. Moon, an editor. Reach, Remote Desktop. Clipse, capture. Parsec, PDF." /></a>
-<a href="https://github.com/giftedloser/orbit"><img src="assets/featured/orbit.png" width="100%" alt="Orbit: a terminal on an engine of its own. Rust, GPUI, Windows, macOS." /></a>
-<a href="https://github.com/giftedloser/moon"><img src="assets/featured/moon.png" width="100%" alt="Moon: Markdown and HTML, rendered. Rust, GPUI, Windows, macOS." /></a>
-<a href="https://github.com/giftedloser/reach"><img src="assets/featured/reach.png" width="100%" alt="Reach: a dock for Remote Desktop on Windows. Rust, GPUI." /></a>
+<a href="https://github.com/giftedloser/orbit"><img src="assets/featured/apps/orbit.webp" width="100%" alt="Orbit: a terminal, on an engine I wrote from scratch. Windows, macOS. Its name in lit characters on rippling orange silk." /></a>
+<a href="https://github.com/giftedloser/moon"><img src="assets/featured/apps/moon.webp" width="100%" alt="Moon: an editor that shows you the page while you write it. Windows, macOS. Its name in green letters, half of them still liquid." /></a>
+<a href="https://github.com/giftedloser/reach"><img src="assets/featured/apps/reach.webp" width="100%" alt="Reach: every remote desktop you have, one key away. Windows. A crowd of gloved hands reaching up, some of them holding a screen." /></a>
+<a href="https://loserlabs.dev/clipse"><img src="assets/featured/apps/clipse.webp" width="100%" alt="Clipse: screenshots and recordings that stay on your PC. Windows, not out yet. Its name on yellow paper, with the s cut out and lifted." /></a>
+<a href="https://loserlabs.dev/parsec"><img src="assets/featured/apps/parsec.webp" width="100%" alt="Parsec: read, edit and sign PDFs. Windows, not out yet. Its name across a folded paper, highlighted and signed." /></a>
 <a href="https://github.com/giftedloser/kestrel"><img src="assets/featured/kestrel.png" width="100%" alt="Kestrel: signage on your own hardware. Windows, Android, Raspberry Pi. Every letter of the name is a screen playing something." /></a>
 <a href="https://github.com/giftedloser/canopy"><img src="assets/featured/canopy.png" width="100%" alt="Canopy: Active Directory for the help desk. TypeScript, Rust, Windows. A cut tree trunk whose rings are folders, with locked accounts as red knots." /></a>
 

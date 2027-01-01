@@ -1,26 +1,29 @@
 # Featured cards
 
-The header, the Univrs family card, the five app cards and the activity card in the profile README.
+The header, the link buttons, the seven app cards and the activity card in the profile README.
 
 ## App cards
 
-`card.html?app=<name>` lays out Orbit, Moon and Reach: the app's paper, ink and accent, over its own
-backdrop. `src/world-<name>.png` is the 1200x400 print from univrs (`scripts/make-cards.py` there says how to
-make it), and `src/<name>-icon.png` the app's icon, cropped to its tile. Change the copy in the `APPS` table
-rather than the CSS.
+`apps/<name>.webp` are Orbit, Moon, Reach, Clipse and Parsec. Each is its app's piece from loserlabs.dev, over a strip
+that says what the app is and what it runs on. `apps/art-<name>.webp` is the piece, caught in Chrome from the running
+site at card shape (Parsec's is from the home page, the others from their own pages). `apps/card.html` holds the words
+and colours, in `APPS`, and `apps/cards.mjs` draws the cards.
+
+```sh
+npm i --no-save playwright-core && node assets/featured/apps/cards.mjs   # all five, also needs Pillow
+```
+
+Clipse and Parsec link to their pages on the site, because their repos are private.
 
 `tools.html?app=<name>` draws Kestrel and Canopy. They aren't part of the Univrs family, so each has its own
 layout, font and art. `src/art-kestrel.png` is cropped from Kestrel's `.github/header-dark.png`, and
 `src/art-canopy.png` from Canopy's `.github/header.png`. The icons are each repo's app icon, made smaller.
 
-`univrs.png` is the family card, copied from univrs (`docs/univrs-card.png`), where `make-cards.py` draws it.
-
-`render.sh` renders the cards to `<name>.png` at 2400x800 with headless Chrome on macOS or Linux;
+`render.sh` renders those two to `<name>.png` at 2400x800 with headless Chrome on macOS or Linux;
 `build.ps1` does the same on Windows with Edge, along with the header and tiles.
 
 ```sh
-assets/featured/render.sh               # all five
-assets/featured/render.sh orbit canopy  # just these
+assets/featured/render.sh kestrel canopy
 ```
 
 ## Header and links
@@ -39,7 +42,8 @@ python assets/featured/eye/buttons.py                                    # the f
 ```
 
 Older versions, no longer on the profile: `banner.png` and `link-<name>.png` (the scripts in `brand/`), `links.html`,
-`header.html`, `stats.png` and `assets/site/banner.png`. `src/profile.png` is the profile picture.
+`header.html`, `stats.png`, `assets/site/banner.png`, and the space cards: `univrs.png`, `orbit.png`, `moon.png` and
+`reach.png`, drawn by `card.html`. `src/profile.png` is the profile picture.
 
 ## Activity card
 
