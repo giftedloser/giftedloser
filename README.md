@@ -11,6 +11,7 @@
 
 <br />
 
+<a href="https://loserlabs.dev"><img src="assets/featured/univrs.png" width="100%" alt="The Univrs apps: Orbit, a terminal. Moon, an editor. Reach, Remote Desktop. Clipse, capture. Parsec, PDF." /></a>
 <a href="https://github.com/giftedloser/orbit"><img src="assets/featured/orbit.png" width="100%" alt="Orbit: a terminal on an engine of its own. Rust, GPUI, Windows, macOS." /></a>
 <a href="https://github.com/giftedloser/moon"><img src="assets/featured/moon.png" width="100%" alt="Moon: Markdown and HTML, rendered. Rust, GPUI, Windows, macOS." /></a>
 <a href="https://github.com/giftedloser/reach"><img src="assets/featured/reach.png" width="100%" alt="Reach: a dock for Remote Desktop on Windows. Rust, GPUI." /></a>
