@@ -1,6 +1,6 @@
 # Featured cards
 
-The header, the five app cards and the activity card in the profile README.
+The header, the Univrs family card, the five app cards and the activity card in the profile README.
 
 ## App cards
 
@@ -8,6 +8,12 @@ The header, the five app cards and the activity card in the profile README.
 accent from the site, its halftone art (`src/world-<name>.png`, copied from the site's `public/art`),
 and a field of stars or dust behind it. Every card uses the same layout and margins, so change the
 copy and art positions in the `APPS` table rather than the CSS.
+
+Orbit, Moon and Reach use the app's own backdrop across the whole card instead: `src/world-<name>.png` is
+the 1200x400 print from univrs (`scripts/make-cards.py` there says how to make it), and `src/<name>-icon.png`
+the app's icon, cropped to its tile.
+
+`univrs.png` is the family card, copied from univrs (`docs/univrs-card.png`), where `make-cards.py` draws it.
 
 `render.sh` renders the cards to `<name>.png` at 2400x800 with headless Chrome on macOS or Linux;
 `build.ps1` does the same on Windows with Edge, along with the header and tiles.

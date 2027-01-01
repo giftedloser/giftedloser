@@ -23,6 +23,9 @@
   .stage { position: absolute; left: 520px; top: 0; right: 0; bottom: 0; overflow: hidden;
       -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 120px); }
   .art { position: absolute; display: block; }
+  /* The Univrs apps' own backdrop: the whole card, one print dot to two screen pixels, dim under the words. */
+  .scene { position: absolute; inset: 0; width: 1200px; height: 400px; image-rendering: pixelated;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.16) 40%, rgba(0,0,0,.58) 51%, #000 62%); }
 
   .left { position: absolute; left: 64px; top: 56px; bottom: 56px; width: 520px; display: flex; flex-direction: column; }
   .kicker { font: 400 14px/1 "Geist Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
@@ -55,32 +58,34 @@
 <script>
 // Colors and art come from loserlabs.dev (src/data/apps.ts): each app's frame paper, ink and accent,
 // and its world art. Art positions are in px inside the stage, which starts 520px from the left.
+// Orbit, Moon and Reach have a `scene` instead: the app's own backdrop, printed by the app at 1200x400,
+// with its stars already in it.
 const KESTREL_MARK = '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1A0B09"/>' +
   '<g transform="translate(6 2) scale(1.05)"><polygon points="24,12 86,50 55,68" fill="#EA3012"/><polygon points="24,24 49,72 24,88" fill="#F6ECEA"/></g></svg>';
 const APPS = {
   orbit: {
-    bg: "#0A0B0D", ink: "#ECEAE6", accent: "#EC7A3A", field: "stars",
+    bg: "#070809", ink: "#ECEAE6", accent: "#EC7A3A",
     kicker: "Univrs &middot; Terminal", name: "Orbit", tile: '<img src="src/orbit-icon.png">',
     tag: "A terminal on an engine of its own.",
     sub: "GPU-rendered, written in Rust. No accounts, no telemetry.",
     chips: ["Rust", "GPUI", "Windows", "macOS"],
-    art: { src: "src/world-orbit.png", left: 70, top: -6, width: 590 },
+    scene: "src/world-orbit.png",
   },
   moon: {
-    bg: "#0B0C0E", ink: "#ECEFEE", accent: "#A9C7C0", field: "stars",
+    bg: "#060709", ink: "#ECEFEE", accent: "#A9C7C0",
     kicker: "Univrs &middot; Editor", name: "Moon", tile: '<img src="src/moon-icon.png">',
     tag: "Markdown and HTML, rendered.",
     sub: "Code and page side by side, scrolling together.",
     chips: ["Rust", "GPUI", "Windows", "macOS"],
-    art: { src: "src/world-moon.png", left: 230, top: 13, width: 480 },
+    scene: "src/world-moon.png",
   },
   reach: {
-    bg: "#0A0B12", ink: "#ECEDF7", accent: "#A9B8FF", field: "stars",
+    bg: "#060709", ink: "#ECEDF7", accent: "#A9B8FF",
     kicker: "Univrs &middot; Remote Desktop", name: "Reach", tile: '<img src="src/reach-icon.png">',
     tag: "A dock for Remote Desktop.",
     sub: "A slim rail on the edge of Windows for every desktop.",
     chips: ["Rust", "GPUI", "Windows"],
-    art: { src: "src/world-reach.png", left: 160, top: -20, width: 680 },
+    scene: "src/world-reach.png",
   },
   kestrel: {
     bg: "#1A0B09", ink: "#F6ECEA", accent: "#EA3012", field: "dust",
@@ -111,7 +116,7 @@ document.getElementById("tag").textContent = app.tag;
 document.getElementById("sub").textContent = app.sub;
 document.getElementById("chips").innerHTML = app.chips.map((c) => `<span class="chip">${c}</span>`).join("");
 const a = app.art;
-document.getElementById("stage").innerHTML = `<img class="art" src="${a.src}" style="left:${a.left}px;top:${a.top}px;width:${a.width}px">`;
+document.getElementById("stage").outerHTML = app.scene ? `<img class="scene" src="${app.scene}">` : `<div class="stage"><img class="art" src="${a.src}" style="left:${a.left}px;top:${a.top}px;width:${a.width}px"></div>`;
 
 // The site's backdrop: stars on night paper, dust in warm light.
 // Seeded, so every render of a card is the same.
@@ -119,7 +124,7 @@ let seed = [...app.name].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
 const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
 const ctx = document.getElementById("field").getContext("2d");
 ctx.scale(2, 2);
-const count = { stars: 230, dust: 150 }[app.field];
+const count = { stars: 230, dust: 150 }[app.field] || 0;
 for (let i = 0; i < count; i++) {
   // Across the whole card, fainter behind the text so it stays clean.
   const x = rand() * 1200, y = rand() * 400, r = rand();
