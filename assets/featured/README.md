@@ -28,10 +28,20 @@ with the other four on GitHub's dark page.
 
 ## Header and links
 
-`banner.png` is the Loser Labs banner, animated: an animated PNG of the site's LO SER LABS mark, rendered
-with the site's own code, each letter bobbing on its own slow sine over twinkling stars, in the cards'
-rounded corners and border. It loops every 6 seconds. `assets/site/banner.png` is the old still version. `links.html?link=<name>` draws one link button (site, email, x, linkedin): a pixel icon and a
-label on black. `render.sh link-site link-email link-x link-linkedin` saves them as `link-<name>.png`.
+`banner.png` is the animated Loser Labs header: the LOSER LABS letters, each bobbing on its own slow sine, over a
+turning black hole in the five Univrs app colours. Light paths are traced round the hole, then printed as
+square dots through a Bayer screen. It loops every 6 seconds.
+
+The link buttons, `link-<name>.png`, take their colours from its disc. Both are drawn by the scripts in `brand/`
+(Python with Pillow, NumPy and SciPy):
+
+```sh
+python assets/featured/brand/banner.py && python assets/featured/brand/pack.py   # banner.png
+python assets/featured/brand/buttons.py                                          # the four buttons
+```
+
+`src/profile.png` is the profile picture. `assets/site/banner.png` and `links.html` are older versions; don't run
+`render.sh` with a `link-` name, or it puts the old buttons back.
 
 `header.html` is the older header, and `make-halftone.ps1` redraws the mascot as the halftone it uses.
 

@@ -1,13 +1,13 @@
 <a href="https://loserlabs.dev"><img src="assets/featured/banner.png" width="100%" alt="Loser Labs" /></a>
 
-<p align="center">I'm Marshall, a solo developer and technical analyst based in Denver. I work in IT and build software on my own time. Everything here is designed, built and shipped by me, and I take on freelance software and infrastructure work.</p>
-
 <p align="center">
 <a href="https://loserlabs.dev"><img src="assets/featured/link-site.png" height="48" alt="loserlabs.dev" /></a>
 <a href="mailto:marshall@loserlabs.dev"><img src="assets/featured/link-email.png" height="48" alt="Email" /></a>
-<a href="https://x.com/marshjarv"><img src="assets/featured/link-x.png" height="48" alt="X" /></a>
+<a href="https://x.com/marshjarv"><img src="assets/featured/link-x.png" height="48" alt="X: marshjarv" /></a>
 <a href="https://linkedin.com/in/marshalljarvis"><img src="assets/featured/link-linkedin.png" height="48" alt="LinkedIn" /></a>
 </p>
+
+<p align="center">I'm Marshall, a solo developer and technical analyst based in Denver. I work in IT and build software on my own time. Everything here is designed, built and shipped by me, and I take on freelance software and infrastructure work.</p>
 
 <br />
 
