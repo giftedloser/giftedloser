@@ -1,10 +1,10 @@
 <a href="https://loserlabs.dev"><img src="assets/featured/header-eye.webp" width="100%" alt="Loser Labs, in the pupil of an eye that looks around and blinks" /></a>
 
 <p align="center">
-<a href="https://loserlabs.dev"><img src="assets/featured/link-site.svg" width="11%" alt="loserlabs.dev" /></a>
-<a href="mailto:marshall@loserlabs.dev"><img src="assets/featured/link-email.svg" width="11%" alt="Email" /></a>
-<a href="https://x.com/marshjarv"><img src="assets/featured/link-x.svg" width="11%" alt="X: marshjarv" /></a>
-<a href="https://linkedin.com/in/marshalljarvis"><img src="assets/featured/link-linkedin.svg" width="11%" alt="LinkedIn" /></a>
+<a href="https://loserlabs.dev"><img src="assets/featured/link-site.svg" width="64" alt="loserlabs.dev" /></a>
+<a href="mailto:marshall@loserlabs.dev"><img src="assets/featured/link-email.svg" width="64" alt="Email" /></a>
+<a href="https://x.com/marshjarv"><img src="assets/featured/link-x.svg" width="64" alt="X: marshjarv" /></a>
+<a href="https://linkedin.com/in/marshalljarvis"><img src="assets/featured/link-linkedin.svg" width="64" alt="LinkedIn" /></a>
 </p>
 
 <p align="center">I'm Marshall, a solo developer and technical analyst based in Denver. I work in IT and build software on my own time. Everything here is designed, built and shipped by me, and I take on freelance software and infrastructure work.</p>
