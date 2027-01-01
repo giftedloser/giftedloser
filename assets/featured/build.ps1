@@ -3,7 +3,7 @@
 #   header.html            1200x440 -> header.png (2x)
 #   card.html?app=<name>   1200x400 -> <name>.png (2x)
 #   tools.html?app=<name>  1200x400 -> kestrel.png and canopy.png (2x)
-#   stats.html             1200x400 -> stats.png (2x)
+#   stats.html             1200x640 -> stats-dark.png and stats-light.png (2x)
 #   tile.html?tile=<name>  760x264  -> tile-<name>.png (the page zooms itself 2x)
 #
 #   assets\featured\build.ps1               all of them
@@ -18,7 +18,7 @@ $url = { param($file) "file:///" + ((Join-Path $here $file) -replace "\\", "/" -
 $shots = @(@{ Name = "header"; Url = (& $url "header.html"); Size = "1200,440" }) +
     @("orbit", "moon", "reach" | ForEach-Object { @{ Name = $_; Url = (& $url "card.html") + "?app=$_"; Size = "1200,400" } }) +
     @("kestrel", "canopy" | ForEach-Object { @{ Name = $_; Url = (& $url "tools.html") + "?app=$_"; Size = "1200,400" } }) +
-    @(@{ Name = "stats"; Url = (& $url "stats.html"); Size = "1200,400" }) +
+    @("dark", "light" | ForEach-Object { @{ Name = "stats-$_"; Url = (& $url "stats.html") + "?$_"; Size = "1200,640" } }) +
     @("site", "freelance", "hello" | ForEach-Object { @{ Name = "tile-$_"; Url = (& $url "tile.html") + "?tile=$_"; Size = "760,264"; Scale = 1 } })
 if ($Only) { $shots = $shots | Where-Object { $Only -contains $_.Name } }
 

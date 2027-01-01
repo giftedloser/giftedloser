@@ -1,10 +1,10 @@
-<a href="https://loserlabs.dev"><img src="assets/featured/banner.png" width="100%" alt="Loser Labs" /></a>
+<a href="https://loserlabs.dev"><img src="assets/featured/header-eye.webp" width="100%" alt="Loser Labs, in the pupil of an eye that looks around and blinks" /></a>
 
 <p align="center">
-<a href="https://loserlabs.dev"><img src="assets/featured/link-site.png" height="48" alt="loserlabs.dev" /></a>
-<a href="mailto:marshall@loserlabs.dev"><img src="assets/featured/link-email.png" height="48" alt="Email" /></a>
-<a href="https://x.com/marshjarv"><img src="assets/featured/link-x.png" height="48" alt="X: marshjarv" /></a>
-<a href="https://linkedin.com/in/marshalljarvis"><img src="assets/featured/link-linkedin.png" height="48" alt="LinkedIn" /></a>
+<a href="https://loserlabs.dev"><img src="assets/featured/link-site.svg" width="17%" alt="loserlabs.dev" /></a>
+<a href="mailto:marshall@loserlabs.dev"><img src="assets/featured/link-email.svg" width="17%" alt="Email" /></a>
+<a href="https://x.com/marshjarv"><img src="assets/featured/link-x.svg" width="17%" alt="X: marshjarv" /></a>
+<a href="https://linkedin.com/in/marshalljarvis"><img src="assets/featured/link-linkedin.svg" width="17%" alt="LinkedIn" /></a>
 </p>
 
 <p align="center">I'm Marshall, a solo developer and technical analyst based in Denver. I work in IT and build software on my own time. Everything here is designed, built and shipped by me, and I take on freelance software and infrastructure work.</p>
@@ -20,6 +20,9 @@
 
 <br />
 
-<img src="assets/featured/stats.png" width="100%" alt="GitHub activity: total contributions, current and longest streak, best day, languages across the five apps, and this year's contributions." />
+<picture>
+<source media="(prefers-color-scheme: light)" srcset="assets/featured/stats-light.png" />
+<img src="assets/featured/stats-dark.png" width="100%" alt="GitHub activity for the last 12 months, drawn as a closed eye: each lash is a week, longer when it was busier. Above it, total contributions, the best day and the longest streak." />
+</picture>
 
 <p align="center"><sub>© 2026 Loser Labs LLC</sub></p>

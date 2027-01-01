@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- The header's eye, one frame at a time. frame(t) draws the eye at t seconds into its loop, with the
+     logo in the pupil and nothing at all where the lids are, so the page itself is the eyelid.
+     header.mjs steps through it. -->
+<meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<canvas id="out"></canvas>
+<script>
+const W = 1660, H = 690, SS = 2, LOOP = 8.4
+const out = document.getElementById('out'), g = out.getContext('2d'); out.width = W; out.height = H
+const cv = document.createElement('canvas'); cv.width = W * SS; cv.height = H * SS
+const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true })
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
+const mix = (a, b, t) => a + (b - a) * t
+let at, logo
+async function load(frag, svg) {
+  // The site's own shader, minus its film grain (it would triple the file), with see-through lids.
+  frag = frag.replace('*.022*k', '*.0').replace('col=mix(col,ir,open);}', 'col=ir;}').replace('o=vec4(col*see,see);', 'o=vec4(col*open,open);')
+  const p = gl.createProgram()
+  for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'], [gl.FRAGMENT_SHADER, frag]]) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s)
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s)
+  }
+  gl.linkProgram(p); gl.useProgram(p); at = (n) => gl.getUniformLocation(p, n)
+  logo = new Path2D(svg.match(/ d="([^"]+)"/)[1])
+}
+// Where it looks, how wide the pupil is and how far the lids are apart. It holds still between moves, as eyes do.
+const moves = [[1.7, .13, -.20, .015], [2.8, .17, .22, -.03], [4.02, .01, 0, 0], [6.9, .01, 0, 0]]
+function pose(t) {
+  let x = 0, y = 0
+  for (const [s, d, tx, ty] of moves) { const k = sm(s, s + d, t); x = mix(x, tx, k); y = mix(y, ty, k) }
+  const wide = sm(4.7, 5.15, t) * (1 - sm(7.0, 7.01, t))
+  let open = 1
+  for (const s of [3.88, 6.86]) if (t > s && t < s + .34) open = Math.abs(t - s < .13 ? 1 - sm(0, .13, t - s) : sm(.15, .34, t - s))
+  return { x, y, open, pupil: mix(.53, .60, wide) }
+}
+function frame(t) {
+  const q = pose(t), E = H * .525, I = W * .345, cx = W / 2, cy = H * .542, s = SS
+  gl.viewport(0, 0, cv.width, cv.height)
+  const u = (n, ...v) => gl[`uniform${v.length}f`](at(n), ...v)
+  u('R', cv.width, cv.height); u('C', cx * s, cy * s); u('G', q.x, q.y); u('L', -1.09, -.45); u('E', E * s); u('I', I * s); u('P', q.pupil)
+  u('A', q.open); u('D', 0); u('T', 0); u('wide', (W / 2 - 4) * s); u('lid', 0, 0, 0); u('ink', .04, .04, .05); gl.uniform1i(at('w'), 0)
+  gl.drawArrays(gl.TRIANGLES, 0, 3)
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'copy'; g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, 0, W, H)
+  g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#fff'
+  const k = I * q.pupil * .80 / 100
+  g.translate(cx + q.x * I * 1.03, cy + q.y * I * 1.03); g.scale(k * (1 - Math.abs(q.x) * .16), k); g.translate(0, -4.6); g.fill(logo)
+  return JSON.stringify(q)
+}
+</script>

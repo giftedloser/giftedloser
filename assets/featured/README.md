@@ -25,36 +25,35 @@ assets/featured/render.sh orbit canopy  # just these
 
 ## Header and links
 
-`banner.png` is the animated Loser Labs header: the LOSER LABS letters, each bobbing on its own slow sine, over a
-turning black hole in the five Univrs app colours. Light paths are traced round the hole, then printed as
-square dots through a Bayer screen. It loops every 6 seconds.
+`header-eye.webp` is the animated header: the eye from loserlabs.dev with the logo in its pupil. It looks around,
+blinks, and its pupil opens when it finds you, every 8.4 seconds. There is no background, so GitHub's page, dark or
+light, is the eyelid. `eye/eye.html` draws it with the site's own shader (`eye/eye.frag`) and `eye/header.mjs` steps
+through it in Chrome, keeping one picture per pose. Change where it looks in `moves`.
 
-The link buttons, `link-<name>.png`, take their colours from its disc. Both are drawn by the scripts in `brand/`
-(Python with Pillow, NumPy and SciPy):
+The link buttons, `link-<name>.svg`, are the same eye shape in four of the site's page colours, drawn by
+`eye/buttons.py`.
 
 ```sh
-python assets/featured/brand/banner.py && python assets/featured/brand/pack.py   # banner.png
-python assets/featured/brand/buttons.py                                          # the four buttons
+npm i --no-save playwright-core && node assets/featured/eye/header.mjs   # header-eye.webp, also needs Pillow
+python assets/featured/eye/buttons.py                                    # the four buttons
 ```
 
-`src/profile.png` is the profile picture. `assets/site/banner.png` and `links.html` are older versions; don't run
-`render.sh` with a `link-` name, or it puts the old buttons back.
-
-`header.html` is the older header, and `make-halftone.ps1` redraws the mascot as the halftone it uses.
+Older versions, no longer on the profile: `banner.png` and `link-<name>.png` (the scripts in `brand/`), `links.html`,
+`header.html`, `stats.png` and `assets/site/banner.png`. `src/profile.png` is the profile picture.
 
 ## Activity card
 
-`stats.html` draws the activity card in the header's style: stars on black, this calendar year's
-contributions, current streak, best streak and best day up top, Bowie (redrawn as a halftone from the site)
-in the corner, and the whole year, January to December, along the bottom as a calendar of dithered pixel
-blocks, one per day, filled in by the day's count, with month and weekday labels and a less-to-more key.
-Every number counts this calendar year only, and on January 1 the card starts over.
-It reads `stats-data.js`, which `stats-data.mjs` writes from your GitHub account through
-the `gh` CLI, keeping only daily counts and language totals.
+`stats.html` is the header's eye, closed. Every lash is one week of the last 12 months: longer and warmer the more
+contributions it had, short and grey if it had none. Lengths are softened so one huge week doesn't flatten the rest.
+Above it are the total, the best day and the best streak, all from the same 12 months. It renders twice,
+`stats-dark.png` and `stats-light.png`, and the README shows the one that fits the reader's GitHub theme.
+It reads `stats-data.js`, which `stats-data.mjs` writes from your GitHub account through the `gh` CLI, keeping only
+weekly totals, the best day and the best streak.
 
-`stats.sh` (macOS or Linux) or `stats.ps1` (Windows) refreshes the data and renders `stats.png`;
-commit and push it to update the profile. `stats-task.ps1` does all of that on Windows, push included,
+`stats.sh` (macOS or Linux) or `stats.ps1` (Windows) refreshes the data and renders both pictures;
+commit and push them to update the profile. `stats-task.ps1` does all of that on Windows, push included,
 and `stats-task.ps1 -Register` schedules it nightly on the PC it runs on.
 
-Fonts: Geist, Geist Mono and Geist Serif by Vercel, under the SIL Open Font License (`src/fonts/OFL.txt`).
+Fonts: Anybody and Instrument Sans (the eye, as on the site), under the SIL Open Font License (in `src/fonts/`).
+Geist, Geist Mono and Geist Serif by Vercel, under the SIL Open Font License (`src/fonts/OFL.txt`).
 Schibsted Grotesk (Kestrel) and Familjen Grotesk (Canopy) are under the same license, in `src/fonts/` too.

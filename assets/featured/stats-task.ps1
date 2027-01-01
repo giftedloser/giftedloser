@@ -25,7 +25,7 @@ if (git status --porcelain) { throw "The profile repo has uncommitted changes, s
 git checkout -q main
 git pull -q --ff-only
 & (Join-Path $PSScriptRoot "stats.ps1")
-git add assets/featured/stats-data.js assets/featured/stats.png
+git add assets/featured/stats-data.js assets/featured/stats-dark.png assets/featured/stats-light.png
 git diff --cached --quiet
 if ($LASTEXITCODE) {
     git commit -q -m "Refresh activity card"

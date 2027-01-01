@@ -1,6 +1,6 @@
 // Pulls the numbers for the activity card from GitHub with the signed-in gh CLI
-// and writes stats-data.js (window.STATS) for stats.html. It keeps only daily
-// contribution counts and the language totals of the five app repos.
+// and writes stats-data.js (window.STATS) for stats.html. It keeps only how many
+// contributions each week had, and the best day and streak.
 //
 //   node stats-data.mjs
 import { execFileSync } from "node:child_process";
@@ -28,54 +28,21 @@ for (const year of viewer.contributionsCollection.contributionYears) {
 }
 const today = new Date().toLocaleDateString("en-CA");   // local YYYY-MM-DD
 const all = [...days.entries()].filter(([d]) => d <= today).sort(([a], [b]) => a.localeCompare(b));
-const total = all.reduce((s, [, c]) => s + c, 0);
 
-// Streaks. Today with nothing yet doesn't break the current streak.
-let longest = { n: 0 }, run = { n: 0 };
-for (const [date, c] of all) {
-  if (c > 0) { run = run.n ? { ...run, n: run.n + 1, end: date } : { n: 1, start: date, end: date }; if (run.n > longest.n) longest = { ...run }; }
-  else run = { n: 0 };
-}
-let current = { n: 0 };
-for (let i = all.length - 1; i >= 0; i--) {
-  const [date, c] = all[i];
-  if (c > 0) current = { n: current.n + 1, start: date, end: current.end ?? date };
-  else if (i === all.length - 1) continue;
-  else break;
-}
-
-// This year so far, in Sunday-to-Saturday weeks, for the graph. Days before
-// January 1 in the first week are null, and so are days after today.
+// The last 12 months, the way GitHub counts them, in Sunday-to-Saturday weeks. Every number on the card is from these.
 const end = new Date(`${today}T00:00:00Z`);
-const jan1 = new Date(Date.UTC(end.getUTCFullYear(), 0, 1));
-const start = new Date(jan1);
-start.setUTCDate(start.getUTCDate() - jan1.getUTCDay());
+const first = new Date(end);
+first.setUTCFullYear(first.getUTCFullYear() - 1);
+const year = all.filter(([d]) => d >= first.toISOString().slice(0, 10));
 const weeks = [];
-for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
-  const key = d.toISOString().slice(0, 10);
-  if (d.getUTCDay() === 0) weeks.push([]);
-  weeks[weeks.length - 1].push(d < jan1 ? null : days.get(key) ?? 0);
+for (const [date, c] of year) {
+  if (!weeks.length || new Date(`${date}T00:00:00Z`).getUTCDay() === 0) weeks.push({ from: date, n: 0 });
+  weeks.at(-1).n += c;
 }
-const year = weeks.flat().reduce((s, c) => s + (c ?? 0), 0);
-// Month labels: the week each month starts in.
-const months = [];
-for (let m = 0; m <= end.getUTCMonth(); m++) {
-  const first = new Date(Date.UTC(end.getUTCFullYear(), m, 1));
-  months.push({ label: first.toLocaleString("en-US", { month: "short", timeZone: "UTC" }), week: Math.floor((first - start) / (7 * 864e5)) });
-}
-const best = all.reduce((b, [date, c]) => (c > b.c ? { date, c } : b), { c: 0 });
+const best = year.reduce((b, [date, c]) => (c > b.c ? { date, c } : b), { c: 0 });
+let streak = 0, run = 0;
+for (const [, c] of year) { run = c > 0 ? run + 1 : 0; streak = Math.max(streak, run); }
 
-// Languages across the five app repos the profile shows (sizes only): the top three, then Other.
-const APPS = ["orbit", "moon", "reach", "kestrel", "canopy"];
-const langData = gql(`query { ${APPS.map((n, i) => `r${i}: repository(owner: "${viewer.login}", name: "${n}") {
-  languages(first: 30) { edges { size node { name } } } }`).join(" ")} }`);
-const langs = new Map();
-for (const repo of Object.values(langData)) for (const e of repo.languages.edges) langs.set(e.node.name, (langs.get(e.node.name) ?? 0) + e.size);
-const langTotal = [...langs.values()].reduce((s, n) => s + n, 0);
-const ranked = [...langs.entries()].sort((a, b) => b[1] - a[1]).map(([name, size]) => ({ name, share: size / langTotal }));
-const languages = [...ranked.slice(0, 3), { name: "Other", share: ranked.slice(3).reduce((s, l) => s + l.share, 0) }];
-
-const stats = { login: viewer.login, since: viewer.createdAt.slice(0, 10), today, total, year, current, longest, best, weeks, months, languages };
+const stats = { login: viewer.login, today, total: year.reduce((n, [, c]) => n + c, 0), streak, best, weeks };
 fs.writeFileSync(path.join(here, "stats-data.js"), `// Written by stats-data.mjs on ${today}.\nwindow.STATS = ${JSON.stringify(stats)};\n`);
-console.log(`total ${total}, this year ${year}, current streak ${current.n}, longest ${longest.n} (${longest.start} to ${longest.end}), best day ${best.c} on ${best.date}`);
-console.log("languages: " + languages.map((l) => `${l.name} ${(l.share * 100).toFixed(1)}%`).join(", "));
+console.log(`last 12 months: ${stats.total}, best streak ${streak}, best day ${best.c} on ${best.date}, ${weeks.length} weeks`);
