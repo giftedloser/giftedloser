@@ -4,14 +4,14 @@ The header, the Univrs family card, the five app cards and the activity card in 
 
 ## App cards
 
-`card.html?app=<name>` lays out one card in the loserlabs.dev frame style: the app's paper, ink and
-accent from the site, its halftone art (`src/world-<name>.png`, copied from the site's `public/art`),
-and a field of stars or dust behind it. Every card uses the same layout and margins, so change the
-copy and art positions in the `APPS` table rather than the CSS.
+`card.html?app=<name>` lays out Orbit, Moon and Reach: the app's paper, ink and accent, over its own
+backdrop. `src/world-<name>.png` is the 1200x400 print from univrs (`scripts/make-cards.py` there says how to
+make it), and `src/<name>-icon.png` the app's icon, cropped to its tile. Change the copy in the `APPS` table
+rather than the CSS.
 
-Orbit, Moon and Reach use the app's own backdrop across the whole card instead: `src/world-<name>.png` is
-the 1200x400 print from univrs (`scripts/make-cards.py` there says how to make it), and `src/<name>-icon.png`
-the app's icon, cropped to its tile.
+`tools.html?app=<name>` draws Kestrel and Canopy. They aren't part of the Univrs family, so each has its own
+layout, font and art. `src/art-kestrel.png` is cropped from Kestrel's `.github/header-dark.png`, and
+`src/art-canopy.png` from Canopy's `.github/header.png`. The icons are each repo's app icon, made smaller.
 
 `univrs.png` is the family card, copied from univrs (`docs/univrs-card.png`), where `make-cards.py` draws it.
 
@@ -22,9 +22,6 @@ the app's icon, cropped to its tile.
 assets/featured/render.sh               # all five
 assets/featured/render.sh orbit canopy  # just these
 ```
-
-Canopy uses the dark version of its site colors, with the tree redrawn in light greens, so it sits
-with the other four on GitHub's dark page.
 
 ## Header and links
 
@@ -60,3 +57,4 @@ commit and push it to update the profile. `stats-task.ps1` does all of that on W
 and `stats-task.ps1 -Register` schedules it nightly on the PC it runs on.
 
 Fonts: Geist, Geist Mono and Geist Serif by Vercel, under the SIL Open Font License (`src/fonts/OFL.txt`).
+Schibsted Grotesk (Kestrel) and Familjen Grotesk (Canopy) are under the same license, in `src/fonts/` too.

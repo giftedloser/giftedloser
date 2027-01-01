@@ -18,6 +18,7 @@ done
 for app in "$@"; do
   page="card.html?app=$app"; size=1200,400
   [ "$app" = stats ] && page="stats.html"
+  case $app in kestrel|canopy) page="tools.html?app=$app" ;; esac
   case $app in link-*) page="links.html?link=${app#link-}"; size=260,64 ;; esac
   "$chrome" ${CHROME_FLAGS:-} --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --window-size=$size --default-background-color=00000000 --allow-file-access-from-files \

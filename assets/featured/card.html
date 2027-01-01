@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- One featured-work card for the profile README, in the loserlabs.dev frame style:
+<!-- One Univrs app's card for the profile README, in the loserlabs.dev frame style:
      each app's own paper, ink and accent, with its halftone art from the site.
      card.html?app=orbit renders Orbit's; render.sh or build.ps1 saves each as a 2400x800 PNG. -->
 <html lang="en">
@@ -19,10 +19,6 @@
   /* One inset for every card: text and art both keep 64px from the edges. */
   .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; background: var(--bg);
       border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
-  #field { position: absolute; inset: 0; width: 1200px; height: 400px; }
-  .stage { position: absolute; left: 520px; top: 0; right: 0; bottom: 0; overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 120px); }
-  .art { position: absolute; display: block; }
   /* The Univrs apps' own backdrop: the whole card, one print dot to two screen pixels, dim under the words. */
   .scene { position: absolute; inset: 0; width: 1200px; height: 400px; image-rendering: pixelated;
       -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.16) 40%, rgba(0,0,0,.58) 51%, #000 62%); }
@@ -45,7 +41,6 @@
 </head>
 <body>
 <div class="card" id="card">
-  <canvas id="field" width="2400" height="800"></canvas>
   <div class="stage" id="stage"></div>
   <div class="left">
     <div class="kicker" id="kicker"></div>
@@ -56,12 +51,8 @@
   </div>
 </div>
 <script>
-// Colors and art come from loserlabs.dev (src/data/apps.ts): each app's frame paper, ink and accent,
-// and its world art. Art positions are in px inside the stage, which starts 520px from the left.
-// Orbit, Moon and Reach have a `scene` instead: the app's own backdrop, printed by the app at 1200x400,
+// Each app's paper, ink and accent. `scene` is the app's own backdrop, printed by the app at 1200x400,
 // with its stars already in it.
-const KESTREL_MARK = '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1A0B09"/>' +
-  '<g transform="translate(6 2) scale(1.05)"><polygon points="24,12 86,50 55,68" fill="#EA3012"/><polygon points="24,24 49,72 24,88" fill="#F6ECEA"/></g></svg>';
 const APPS = {
   orbit: {
     bg: "#070809", ink: "#ECEAE6", accent: "#EC7A3A",
@@ -87,24 +78,6 @@ const APPS = {
     chips: ["Rust", "GPUI", "Windows"],
     scene: "src/world-reach.png",
   },
-  kestrel: {
-    bg: "#1A0B09", ink: "#F6ECEA", accent: "#EA3012", field: "dust",
-    kicker: "Tools &middot; Signage", name: "Kestrel", tile: KESTREL_MARK,
-    tag: "Signage on your own hardware.",
-    sub: "Every screen, run from one PC. No monthly fee.",
-    chips: ["Rust", "TypeScript", "Tauri", "Windows", "Android", "Raspberry Pi"],
-    art: { src: "src/world-kestrel.png", left: -40, top: -110, width: 760 },
-  },
-  // Canopy on night paper, with the site's dark Canopy theme and the tree redrawn light,
-  // so it sits with the other four on GitHub's dark page.
-  canopy: {
-    bg: "#0A0D0C", ink: "#ECEFED", accent: "#2FB87A", field: "stars",
-    kicker: "Tools &middot; Active Directory", name: "Canopy", tile: '<img src="src/canopy-tile.png">',
-    tag: "Active Directory for help desks.",
-    sub: "Users, devices, groups and reports in one app.",
-    chips: ["TypeScript", "Rust", "Tauri", "Windows"],
-    art: { src: "src/world-canopy.png", left: 220, top: 52, width: 470 },
-  },
 };
 const app = APPS[new URLSearchParams(location.search).get("app") || "orbit"];
 const card = document.getElementById("card");
@@ -115,28 +88,8 @@ document.getElementById("tile").innerHTML = app.tile;
 document.getElementById("tag").textContent = app.tag;
 document.getElementById("sub").textContent = app.sub;
 document.getElementById("chips").innerHTML = app.chips.map((c) => `<span class="chip">${c}</span>`).join("");
-const a = app.art;
-document.getElementById("stage").outerHTML = app.scene ? `<img class="scene" src="${app.scene}">` : `<div class="stage"><img class="art" src="${a.src}" style="left:${a.left}px;top:${a.top}px;width:${a.width}px"></div>`;
+document.getElementById("stage").outerHTML = `<img class="scene" src="${app.scene}">`;
 
-// The site's backdrop: stars on night paper, dust in warm light.
-// Seeded, so every render of a card is the same.
-let seed = [...app.name].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
-const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-const ctx = document.getElementById("field").getContext("2d");
-ctx.scale(2, 2);
-const count = { stars: 230, dust: 150 }[app.field] || 0;
-for (let i = 0; i < count; i++) {
-  // Across the whole card, fainter behind the text so it stays clean.
-  const x = rand() * 1200, y = rand() * 400, r = rand();
-  const fade = x < 560 ? 0.5 : 1;
-  if (app.field === "stars") {
-    ctx.fillStyle = `rgba(236,236,240,${(0.15 + 0.6 * r * r) * fade})`;
-    ctx.fillRect(x, y, r > 0.92 ? 1.6 : 1, r > 0.92 ? 1.6 : 1);
-  } else {
-    ctx.fillStyle = `rgba(234,48,18,${(0.12 + 0.45 * r) * fade})`;
-    ctx.beginPath(); ctx.arc(x, y, 0.6 + r * 1.1, 0, 7); ctx.fill();
-  }
-}
 Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))])
   .then(() => { document.body.dataset.ready = "1"; });
 </script>
