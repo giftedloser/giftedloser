@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- The Kestrel and Canopy cards. They aren't part of the Univrs family, so each one is
+     drawn from its own app's art, font and colours instead of the card.html layout.
+     tools.html?app=kestrel renders Kestrel's; build.ps1 or render.sh saves each as a 2400x800 PNG. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tool card</title>
+<style>
+  @font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; src: url(src/fonts/FamiljenGrotesk.woff2); }
+  @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; src: url(src/fonts/SchibstedGrotesk.woff2); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 400px; background: transparent; overflow: hidden; }
+  body { -webkit-font-smoothing: antialiased; }
+  /* The same size, corner and hairline as the Univrs cards, so all five stack cleanly. */
+  .card { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; display: none; }
+  .card::after { content: ""; position: absolute; inset: 0; border-radius: 22px; border: 1px solid rgba(255,255,255,.14); }
+  .card img { display: block; }
+
+  /* Kestrel: every letter is a screen playing something. */
+  #kestrel { background: #0B0C10; color: #F1F1F4; font-family: "Schibsted Grotesk", sans-serif; }
+  #kestrel .art { width: 1200px; height: 330px; }
+  #kestrel .strip { position: absolute; left: 0; right: 0; top: 330px; bottom: 0; padding: 0 68px; display: flex; align-items: center;
+      border-top: 3px solid #F1F1F4; background: #0B0C10; }
+  #kestrel .icon { width: 42px; height: 42px; border-radius: 10px; margin-right: 15px; }
+  #kestrel .tag { font-weight: 800; font-size: 32px; letter-spacing: -.022em; }
+  #kestrel .on { margin-left: auto; font-weight: 500; font-size: 22px; letter-spacing: -.005em; color: #B4B7C2; }
+
+  /* Canopy: the directory as a cut trunk. A red knot is somebody locked out. */
+  #canopy { background: #000; color: #F4F5F6; font-family: "Familjen Grotesk", sans-serif; }
+  #canopy .art { position: absolute; right: -22px; top: 0; width: 730px; height: 400px; }
+  #canopy .words { position: absolute; left: 65px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  #canopy .icon { width: 66px; height: 66px; margin: 0 0 12px -2px; }
+  #canopy .name { font-weight: 700; font-size: 116px; line-height: 1; letter-spacing: -.045em; margin-left: -5px; }
+  #canopy .tag { font-weight: 700; font-size: 29px; line-height: 1.2; letter-spacing: -.015em; margin-top: 18px; white-space: nowrap; }
+  #canopy .on { font-weight: 500; font-size: 22px; line-height: 1.3; margin-top: 7px; color: #A9AEB5; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="card" id="kestrel">
+  <img class="art" src="src/art-kestrel.png" alt="">
+  <div class="strip"><img class="icon" src="src/kestrel-icon.png" alt=""><div class="tag">Signage on your own hardware.</div><div class="on">Windows, Android, Raspberry Pi</div></div>
+</div>
+<div class="card" id="canopy">
+  <img class="art" src="src/art-canopy.png" alt="">
+  <div class="words"><img class="icon" src="src/canopy-icon.png" alt=""><div class="name">Canopy</div><div class="tag">Active Directory for the help desk.</div><div class="on">TypeScript, Rust. Windows.</div></div>
+</div>
+<script>
+  document.getElementById(new URLSearchParams(location.search).get("app") || "kestrel").style.display = "block";
+</script>
+</body>
+</html>
