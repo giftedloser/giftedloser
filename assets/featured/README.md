@@ -52,7 +52,8 @@ weekly totals, the best day and the best streak.
 
 `stats.sh` (macOS or Linux) or `stats.ps1` (Windows) refreshes the data and renders both pictures;
 commit and push them to update the profile. `stats-task.ps1` does all of that on Windows, push included,
-and `stats-task.ps1 -Register` schedules it nightly on the PC it runs on.
+and `stats-task.ps1 -Register` schedules it nightly on the PC it runs on. It skips nights when no number changed,
+and commits as "Activity card" rather than as you, so the refresh never counts as a contribution.
 
 Fonts: Anybody and Instrument Sans (the eye, as on the site), under the SIL Open Font License (in `src/fonts/`).
 Geist, Geist Mono and Geist Serif by Vercel, under the SIL Open Font License (`src/fonts/OFL.txt`).

@@ -44,5 +44,9 @@ let streak = 0, run = 0;
 for (const [, c] of year) { run = c > 0 ? run + 1 : 0; streak = Math.max(streak, run); }
 
 const stats = { login: viewer.login, today, total: year.reduce((n, [, c]) => n + c, 0), streak, best, weeks };
-fs.writeFileSync(path.join(here, "stats-data.js"), `// Written by stats-data.mjs on ${today}.\nwindow.STATS = ${JSON.stringify(stats)};\n`);
+// Written only when a number on the card changed, so a quiet night leaves nothing to commit.
+const file = path.join(here, "stats-data.js");
+const shown = (s) => JSON.stringify([s.total, s.streak, s.best, s.weeks.map((w) => w.n)]);
+const before = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8").match(/window\.STATS = (.*);/)[1]) : null;
+if (!before || shown(before) !== shown(stats)) fs.writeFileSync(file, `// Written by stats-data.mjs on ${today}.\nwindow.STATS = ${JSON.stringify(stats)};\n`);
 console.log(`last 12 months: ${stats.total}, best streak ${streak}, best day ${best.c} on ${best.date}, ${weeks.length} weeks`);

@@ -28,8 +28,10 @@ git pull -q --ff-only
 git add assets/featured/stats-data.js assets/featured/stats-dark.png assets/featured/stats-light.png
 git diff --cached --quiet
 if ($LASTEXITCODE) {
-    git commit -q -m "Refresh activity card"
+    # Not under your GitHub email: a commit in your name would count as a contribution and keep your streak alive by itself.
+    git -c user.name="Activity card" -c user.email="activity-card@loserlabs.dev" commit -q -m "Refresh activity card"
     git push -q origin main
+    if ($LASTEXITCODE) { throw "The push failed." }
     "Pushed the refreshed card."
 } else {
     "Nothing changed."
